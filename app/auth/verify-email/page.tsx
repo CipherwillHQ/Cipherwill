@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useApolloClient, useLazyQuery } from "@apollo/client/react";
 import { useAuth } from "../../../contexts/AuthContext";
 import ME from "../../../graphql/ops/auth/queries/ME";
-import { sendVerificationEmail } from "@/common/auth/emailVerification";
+import { sendVerificationEmail, verifyEmailCode } from "@/common/auth/emailVerification";
 import type { MeQuery } from "@/types/interfaces/metamodel";
 import Image from "next/image";
 import { TbArrowLeft, TbMail } from "react-icons/tb";
@@ -23,6 +23,8 @@ export default function VerifyEmail() {
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [sending, setSending] = useState(false);
+  const [code, setCode] = useState("");
+  const [verifying, setVerifying] = useState(false);
   const [fetchUser] = useLazyQuery<MeQuery>(ME, { fetchPolicy: "network-only" });
 
   const send = useCallback(async () => {
@@ -64,6 +66,20 @@ export default function VerifyEmail() {
     }
   }, [fetchUser, getIdToken, user?.uid]);
 
+  const submitCode = useCallback(async () => {
+    if (checking || verifying || code.length !== 6) return;
+    setVerifying(true);
+    setError(null);
+    try {
+      await verifyEmailCode(client, code);
+      await check();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to verify the code. Please try again.");
+    } finally {
+      setVerifying(false);
+    }
+  }, [checking, client, code, check, verifying]);
+
   useEffect(() => {
     if (!isLoading && !user && !authStatusError) router.replace("/auth");
   }, [isLoading, user, authStatusError, router]);
@@ -103,16 +119,29 @@ export default function VerifyEmail() {
               {emailSent ? "Check your inbox." : "Verify your email."}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-forest/70" aria-live="polite">
-              {emailSent ? "We sent a verification link to" : "Send a verification link to"}{" "}
+              {emailSent ? "We sent a link and code to" : "Use a link or code to verify"}{" "}
               <span className="break-all font-semibold text-forest">{user.email}</span>.
             </p>
-            {emailSent && <p className="mt-2 text-sm text-forest/60">Open it, then return here. Check spam if needed.</p>}
+            {emailSent && <p className="mt-2 text-sm text-forest/60">Enter the code or open the link. Check spam if needed.</p>}
             {error && <p role="alert" className="mt-4 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error">{error}</p>}
+
+            <form className="mt-5" onSubmit={(event) => { event.preventDefault(); void submitCode(); }}>
+              <label htmlFor="verification-code" className="text-sm font-semibold">Verification code</label>
+              <div className="mt-2 flex gap-2">
+                <input id="verification-code" type="text" inputMode="numeric" autoComplete="one-time-code"
+                  value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                  placeholder="6-digit code" maxLength={6} className="min-h-11 min-w-0 flex-1 rounded-xl border border-forest/20 bg-cream px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" />
+                <button type="submit" disabled={verifying || checking || code.length !== 6}
+                  className="min-h-11 rounded-xl bg-primary-800 px-5 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50">
+                  {verifying ? "Verifying..." : "Verify code"}
+                </button>
+              </div>
+            </form>
 
             <div className="mt-5 flex gap-2">
               <button type="button" disabled={sending} onClick={send}
                 className={`min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${emailSent ? "border border-forest/20 text-forest hover:bg-forest/5" : "bg-primary-800 text-white hover:bg-primary-700"}`}>
-                {sending ? "Sending..." : emailSent ? "Resend link" : "Send link"}
+                {sending ? "Sending..." : emailSent ? "Resend email" : "Send email"}
               </button>
               <button type="button" aria-label="I have verified my email" disabled={checking} onClick={check}
                 className={`min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${emailSent ? "bg-primary-800 text-white hover:bg-primary-700" : "border border-forest/20 text-forest hover:bg-forest/5"}`}>

@@ -3,6 +3,7 @@
 // Does not send emails or decide whether an account is verified.
 import type { EmailVerificationProps } from "@/types/interfaces";
 import GuidedButton from "./GuidedButton";
+import Link from "next/link";
 
 export default function EmailVerificationSlide({ sent, busy, error, onSend, onCheck, onClose }: EmailVerificationProps) {
   return <section aria-label="Email verification" className="flex flex-1 flex-col px-5 py-8 md:px-10 md:py-12">
@@ -18,6 +19,7 @@ export default function EmailVerificationSlide({ sent, busy, error, onSend, onCh
           {sent ? (busy ? "Checking status…" : "I've verified it") : (busy ? "Sending…" : "Send verification email")}
         </GuidedButton>
         {sent && <GuidedButton variant="secondary" onClick={onSend} disabled={busy}>Resend verification email</GuidedButton>}
+        {sent && <Link href="/auth/verify-email" className="text-sm font-semibold text-primary underline underline-offset-4">Enter verification code</Link>}
       </div>
     </div>
     <footer className="mt-6 flex min-h-16 flex-col items-center justify-end gap-3">

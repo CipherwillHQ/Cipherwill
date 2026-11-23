@@ -6,13 +6,15 @@ import { pathToFileURL } from "node:url";
 import React from "react";
 
 const send = mock.fn(async (_client: unknown) => {});
+const verifyCode = mock.fn(async (_client: unknown, _code: string) => {});
 const refresh = mock.fn(async () => "fresh-token");
 const fetchUser = mock.fn(async () => ({ data: { me: { email_verified: true } } }));
 const client = {};
 let pending = true;
 let verified = false;
+let enteredCode = "";
 mock.module("react", { defaultExport: React, namedExports: { ...React,
-  useState: (initial: unknown) => [initial, () => {}],
+  useState: (initial: unknown) => [initial === "" ? enteredCode : initial, () => {}],
   useCallback: (callback: unknown) => callback,
   useEffect: (effect: () => void) => effect(), useRef: (value: unknown) => ({ current: value }),
 } });
@@ -20,7 +22,7 @@ mock.module(pathToFileURL(require.resolve("@apollo/client/react")), { namedExpor
   useApolloClient: () => client, useLazyQuery: () => [fetchUser],
 } });
 mock.module(pathToFileURL(require.resolve("next/image")), { defaultExport: () => null });
-mock.module("../../../common/auth/emailVerification.ts", { namedExports: { sendVerificationEmail: send } });
+mock.module("../../../common/auth/emailVerification.ts", { namedExports: { sendVerificationEmail: send, verifyEmailCode: verifyCode } });
 mock.module(pathToFileURL(require.resolve("next/navigation")), { namedExports: { useRouter: () => ({ replace: () => {} }) } });
 mock.module("../../../contexts/AuthContext/index.tsx", { namedExports: { useAuth: () => ({
   isLoading: false, user: { uid: "pending-user", email: "pending@example.com", signupPending: pending, emailVerified: verified },
@@ -28,7 +30,7 @@ mock.module("../../../contexts/AuthContext/index.tsx", { namedExports: { useAuth
 }) } });
 
 beforeEach(() => {
-  pending = true; verified = false; send.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
+  pending = true; verified = false; enteredCode = ""; send.mock.resetCalls(); verifyCode.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
   Object.defineProperty(globalThis, "window", { configurable: true, value: { location: { search: "", href: "" } } });
   Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: {
     setItem: () => {}, getItem: () => null, removeItem: () => {},
@@ -41,6 +43,16 @@ function findCheckButton(node: any): any {
   for (const child of React.Children.toArray(node.props?.children)) {
     const button = findCheckButton(child);
     if (button) return button;
+  }
+  return undefined;
+}
+
+function findCodeForm(node: any): any {
+  if (!node || typeof node !== "object") return undefined;
+  if (node.type === "form") return node;
+  for (const child of React.Children.toArray(node.props?.children)) {
+    const form = findCodeForm(child);
+    if (form) return form;
   }
   return undefined;
 }
@@ -90,5 +102,26 @@ test("does not continue when the backend still reports an unverified email", asy
   const { default: VerifyEmail } = await import("./page");
   const page = VerifyEmail();
   await findCheckButton(page).props.onClick();
+  assert.equal(window.location.href, "");
+});
+
+test("submits the pasted code and refreshes the verified account", async () => {
+  enteredCode = "012345";
+  const { default: VerifyEmail } = await import("./page");
+  const page = VerifyEmail();
+  findCodeForm(page).props.onSubmit({ preventDefault: () => {} });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(verifyCode.mock.calls[0]?.arguments, [client, "012345"]);
+  assert.deepEqual(refresh.mock.calls[0]?.arguments, [true]);
+  assert.equal(window.location.href, "/app");
+});
+
+test("does not complete signup when the code is rejected", async () => {
+  enteredCode = "012345";
+  verifyCode.mock.mockImplementationOnce(async () => { throw new Error("Invalid code"); });
+  const { default: VerifyEmail } = await import("./page");
+  findCodeForm(VerifyEmail()).props.onSubmit({ preventDefault: () => {} });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(refresh.mock.callCount(), 0);
   assert.equal(window.location.href, "");
 });
