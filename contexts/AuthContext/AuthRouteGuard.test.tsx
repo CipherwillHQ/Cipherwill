@@ -35,6 +35,20 @@ test("ordinary app pages remain available to unverified users", () => {
   assert.equal(replace.mock.callCount(), 0);
 });
 
+test("pending signups cannot mount an ordinary app page", () => {
+  const page = AuthRouteGuard({ isPrivateRoute: true, isLoading: false, user: { ...user, signupPending: true },
+    pathname: "/app/notes", children: "account content" });
+  assert.equal(page, null);
+  assert.equal(replace.mock.calls[0]?.arguments[0], "/auth/verify-email?redirect=%2Fapp%2Fnotes");
+});
+
+test("a failed status check does not redirect to login", () => {
+  const page = AuthRouteGuard({ isPrivateRoute: true, isLoading: false, user: null,
+    authStatusError: true, pathname: "/app", children: "account content" });
+  assert.ok(page);
+  assert.equal(replace.mock.callCount(), 0);
+});
+
 test("the public verification page remains reachable", () => {
   const page = AuthRouteGuard({ isPrivateRoute: false, isLoading: false, user,
     pathname: "/auth/verify-email", children: "verification" });

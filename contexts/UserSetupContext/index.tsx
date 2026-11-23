@@ -39,7 +39,7 @@ export function UserSetupProvider({ children }: Props) {
   ] = useLazyQuery<GetPreferencesQuery>(GET_PREFERENCES);
   
   const { data: user_data, loading: loading_user } = useQuery<MeQuery>(ME, {
-    skip: !user,
+    skip: !user || user.signupPending,
   });
 
   const [setupCountry] = useMutation<UpdateUserMutation, UpdateUserVariables>(UPDATE_USER);

@@ -1,0 +1,94 @@
+// Tests verification-page actions for a pending signup and an existing account.
+// Owns automatic delivery and completion checks without a browser or Firebase.
+import assert from "node:assert/strict";
+import { beforeEach, mock, test } from "node:test";
+import { pathToFileURL } from "node:url";
+import React from "react";
+
+const send = mock.fn(async (_client: unknown) => {});
+const refresh = mock.fn(async () => "fresh-token");
+const fetchUser = mock.fn(async () => ({ data: { me: { email_verified: true } } }));
+const client = {};
+let pending = true;
+let verified = false;
+mock.module("react", { defaultExport: React, namedExports: { ...React,
+  useState: (initial: unknown) => [initial, () => {}],
+  useCallback: (callback: unknown) => callback,
+  useEffect: (effect: () => void) => effect(), useRef: (value: unknown) => ({ current: value }),
+} });
+mock.module(pathToFileURL(require.resolve("@apollo/client/react")), { namedExports: {
+  useApolloClient: () => client, useLazyQuery: () => [fetchUser],
+} });
+mock.module(pathToFileURL(require.resolve("next/image")), { defaultExport: () => null });
+mock.module("../../../common/auth/emailVerification.ts", { namedExports: { sendVerificationEmail: send } });
+mock.module(pathToFileURL(require.resolve("next/navigation")), { namedExports: { useRouter: () => ({ replace: () => {} }) } });
+mock.module("../../../contexts/AuthContext/index.tsx", { namedExports: { useAuth: () => ({
+  isLoading: false, user: { uid: "pending-user", email: "pending@example.com", signupPending: pending, emailVerified: verified },
+  getIdToken: refresh, logout: () => {}, authStatusError: false,
+}) } });
+
+beforeEach(() => {
+  pending = true; verified = false; send.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { location: { search: "", href: "" } } });
+  Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: {
+    setItem: () => {}, getItem: () => null, removeItem: () => {},
+  } });
+});
+
+function findCheckButton(node: any): any {
+  if (!node || typeof node !== "object") return undefined;
+  if (node.type === "button" && node.props["aria-label"] === "I have verified my email") return node;
+  for (const child of React.Children.toArray(node.props?.children)) {
+    const button = findCheckButton(child);
+    if (button) return button;
+  }
+  return undefined;
+}
+
+test("sends the verification email immediately for a pending signup", async () => {
+  const { default: VerifyEmail } = await import("./page");
+  VerifyEmail();
+  await Promise.resolve();
+  assert.equal(send.mock.callCount(), 1);
+  assert.equal(send.mock.calls[0].arguments[0], client);
+});
+
+test("does not automatically send email for an existing account", async () => {
+  pending = false;
+  const { default: VerifyEmail } = await import("./page");
+  VerifyEmail();
+  await Promise.resolve();
+  assert.equal(send.mock.callCount(), 0);
+});
+
+test("automatically completes the flow when the returning Firebase identity is verified", async () => {
+  pending = false;
+  verified = true;
+  const { default: VerifyEmail } = await import("./page");
+  VerifyEmail();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(refresh.mock.callCount(), 1);
+  assert.equal(fetchUser.mock.callCount(), 1);
+  assert.equal(window.location.href, "/app");
+});
+
+test("refreshes Firebase before completing signup and returning to the requested page", async () => {
+  Object.defineProperty(globalThis, "window", { configurable: true,
+    value: { location: { search: "?redirect=%2Fapp%2Fnotes", href: "" } } });
+  const { default: VerifyEmail } = await import("./page");
+  const page = VerifyEmail();
+  await findCheckButton(page).props.onClick();
+  assert.deepEqual(refresh.mock.calls[0].arguments, [true]);
+  assert.equal(fetchUser.mock.callCount(), 1);
+  assert.equal(window.location.href, "/app/notes");
+});
+
+test("does not continue when the backend still reports an unverified email", async () => {
+  Object.defineProperty(globalThis, "window", { configurable: true,
+    value: { location: { search: "", href: "" } } });
+  fetchUser.mock.mockImplementationOnce(async () => ({ data: { me: { email_verified: false } } }));
+  const { default: VerifyEmail } = await import("./page");
+  const page = VerifyEmail();
+  await findCheckButton(page).props.onClick();
+  assert.equal(window.location.href, "");
+});

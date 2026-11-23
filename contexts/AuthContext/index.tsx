@@ -21,7 +21,7 @@ export function AuthProvider({ children }: Props) {
     pathname === path || pathname?.startsWith(`${path}/`)
   );
 
-  const { user, isLoading, isGoogleLoading, setIsGoogleLoading } =
+  const { user, isLoading, isGoogleLoading, setIsGoogleLoading, authStatusError } =
     useAuthState();
   const actions = useAuthActions({ setIsGoogleLoading });
 
@@ -30,9 +30,10 @@ export function AuthProvider({ children }: Props) {
       user,
       isLoading,
       isGoogleLoading,
+      authStatusError,
       ...actions,
     }),
-    [actions, isGoogleLoading, isLoading, user]
+    [actions, isGoogleLoading, isLoading, user, authStatusError]
   );
 
   return (
@@ -42,6 +43,7 @@ export function AuthProvider({ children }: Props) {
         isLoading={isLoading}
         user={user}
         pathname={pathname}
+        authStatusError={authStatusError}
       >
         {children}
       </AuthRouteGuard>

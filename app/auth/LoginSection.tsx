@@ -7,16 +7,19 @@ import { useEffect, useState } from "react";
 
 export default function LoginSection() {
   const searchParams = useSearchParams();
-  const { user, googleLogin, isGoogleLoading } = useAuth();
+  const { user, googleLogin, isGoogleLoading, isLoading, authStatusError } = useAuth();
 
   useEffect(() => {
-    if (user && user.uid) {
+    if (!isLoading && user && user.uid) {
       window.location.href =
-        window.location.origin + (searchParams?.get("redirect") || "/");
+        window.location.origin + (user.signupPending
+          ? "/auth/verify-email?redirect=" + encodeURIComponent(searchParams?.get("redirect") || "/app")
+          : (searchParams?.get("redirect") || "/"));
     }
-  }, [user, searchParams]);
+  }, [user, searchParams, isLoading]);
   return (
     <div className="max-w-md w-full mx-auto">
+      {authStatusError && <p>Unable to check your account. Please reload and try again.</p>}
       <EmailLogin />
 
       <div className="flex items-center justify-between w-full my-6">
