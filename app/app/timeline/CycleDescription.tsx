@@ -1,3 +1,5 @@
+// Shows the age, birthday, and check-in schedule on the Timeline page.
+// Uses the stored calendar day to calculate the next birthday in local time.
 import { DateTime } from "luxon";
 import CustomCipherwillInterval from "./CustomCipherwillInterval";
 import SimpleButton from "@/components/common/SimpleButton";
@@ -13,8 +15,10 @@ export default function CycleDescription({
   interval: number;
   last_accessed: string | null;
 }) {
-  const hasBirthDate = Boolean(birth_stamp && birth_stamp !== "0");
-  const birthDate = hasBirthDate ? new Date(parseInt(birth_stamp as string)) : null;
+  const savedBirthDate = birth_stamp ? new Date(Number(birth_stamp)) : null;
+  const birthDate = savedBirthDate
+    ? new Date(savedBirthDate.getUTCFullYear(), savedBirthDate.getUTCMonth(), savedBirthDate.getUTCDate())
+    : null;
 
   const today = new Date();
   const age = birthDate
@@ -42,7 +46,7 @@ export default function CycleDescription({
 
   return (
     <>
-      {hasBirthDate && birthDate && upcomingBday ? (
+      {birthDate && upcomingBday ? (
         <div className=" bg-secondary p-4 border border-default rounded-md w-full">
           <div className="flex justify-between items-center border-b border-default pb-4">
             <h2 className="font-semibold">Schedule (based on Birthdate)</h2>

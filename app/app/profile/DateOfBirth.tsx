@@ -1,3 +1,5 @@
+// Renders the profile birthday picker and keeps the selected calendar day in UTC.
+// Passes valid timestamps and cleared values to the profile form for autosave.
 import { useRef } from "react";
 import { BiCalendar, BiErrorCircle } from "react-icons/bi";
 
@@ -21,6 +23,7 @@ export default function DateOfBirth({ dob, setDob }) {
           day: "2-digit",
           month: "long",
           year: "numeric",
+          timeZone: "UTC",
         });
 
   return (
@@ -76,9 +79,8 @@ export default function DateOfBirth({ dob, setDob }) {
               date.getUTCFullYear() === year &&
               date.getUTCMonth() + 1 === month &&
               date.getUTCDate() === day;
-            if (!isExact || !Number.isFinite(stamp) || stamp <= 0) {
-              // iOS date-wheel can emit transient invalid combos while scrolling.
-              // Ignore those intermediate states and keep the previous valid DOB.
+            if (!isExact || e.target.validity.rangeUnderflow) {
+              // Keep the previous date while the picker contains a partial or invalid date.
               return;
             }
             ignoredInitialIosAutofillRef.current = false;

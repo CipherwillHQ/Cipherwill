@@ -1,9 +1,10 @@
+// Loads the beneficiary list and coordinates beneficiary selection and migration.
+// Delegates sharing and migration details to the beneficiary components.
 "use client";
 import { useEffect, useState } from "react";
 import { useLazyQuery } from "@apollo/client/react";
 import BeneficiaryList from "../../../components/app/smartwill/beneficiary-list/BeneficiaryList";
 import PersonSelector from "../../../components/app/smartwill/PersonSelector";
-import IncompleteProfile from "./IncompleProfile";
 import GET_MY_KEY_COUNT from "../../../graphql/ops/app/key/Queries/GET_MY_KEY_COUNT";
 import logger from "@/common/debug/logger";
 import SimpleButton from "@/components/common/SimpleButton";
@@ -17,7 +18,7 @@ export default function Smartwill() {
     string | null
   >(null);
   
-  const {user,loading:user_loading} = useUserContext();
+  const {loading:user_loading} = useUserContext();
   const [max_publicKey, set_max_publicKey] = useState("null");
   const [max_key_count, set_max_key_count] = useState(0);
   const {
@@ -50,7 +51,6 @@ export default function Smartwill() {
   }, [getKeyCount]);
 
   if (user_loading) return <div>Loading...</div>;
-  if (user?.birth_date === "0") return <IncompleteProfile />;
 
   return (
     <div className="w-full">

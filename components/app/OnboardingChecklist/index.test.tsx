@@ -45,7 +45,6 @@ test("onboarding requires profile details and a committed saved item", async () 
     { first_name: null, birth_date: null },
     { first_name: "Asha", birth_date: null },
     { first_name: "   ", birth_date: "631152000000" },
-    { first_name: "Asha", birth_date: "0" },
     { first_name: "Asha", birth_date: "invalid" },
   ]) {
     user = profile;
@@ -57,6 +56,9 @@ test("onboarding requires profile details and a committed saved item", async () 
   usage = { text_pods: "0", storage_pods: "0" };
   assert.match(renderToStaticMarkup(OnboardingChecklist()), /saved:false/);
   assert.ok(queryNames.includes("GET_STORAGE_USED"));
+
+  user.birth_date = "0";
+  assert.match(renderToStaticMarkup(OnboardingChecklist()), /profile:true/);
 
   loading = true;
   assert.equal(OnboardingChecklist(), null);

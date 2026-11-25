@@ -1,3 +1,5 @@
+// Loads profile fields and autosaves individual changes through GraphQL.
+// Delegates field rendering and date entry to the profile input components.
 "use client";
 
 import { useMutation, useQuery } from "@apollo/client/react";
@@ -198,7 +200,7 @@ export default function Profile() {
     () => {
       if (!form.birth_date) return null;
       const parsed = Number(form.birth_date);
-      if (!Number.isFinite(parsed) || parsed <= 0) return null;
+      if (!Number.isFinite(parsed)) return null;
       return parsed;
     },
     [form.birth_date]
@@ -249,7 +251,7 @@ export default function Profile() {
           setForm((prev) => ({
             ...prev,
             birth_date:
-              value !== null && Number.isFinite(value) && value > 0
+              value !== null && Number.isFinite(value)
                 ? Math.trunc(value).toString()
                 : null,
           }))

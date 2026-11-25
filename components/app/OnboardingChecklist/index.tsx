@@ -36,7 +36,7 @@ export default function OnboardingChecklist() {
   // Calculate completion states
   const isProfileComplete = Boolean(
     user?.first_name?.trim() && user.birth_date &&
-    user.birth_date !== "0" && Number.isFinite(Number(user.birth_date)),
+    Number.isFinite(Number(user.birth_date)),
   );
 
   const isItemComplete = Number(storageData?.getStorageUsed?.text_pods ?? 0) > 0 ||
