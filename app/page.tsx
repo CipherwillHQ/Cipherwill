@@ -22,6 +22,7 @@ import SocialProofAudits from "@/components/public/landing/SocialProofAudits";
 import FAQs from "@/components/public/FAQs";
 import CTA from "@/components/public/CTA";
 import Footer from "@/components/Footer";
+import structuredData from "@/common/seo/cipherwillStructuredData";
 
 export async function generateMetadata({
   params,
@@ -46,6 +47,12 @@ export async function generateMetadata({
 export default function Home() {
   return (
     <div className="w-full flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <SmoothPageScroll />
       {/* Header solves: How do I easily navigate this platform or log into my existing secure storage */}
       <Header />

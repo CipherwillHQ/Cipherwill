@@ -15,6 +15,8 @@ import Link from "next/link";
 import CTA from "@/components/public/CTA";
 import Image from "next/image";
 import { TbChevronLeft, TbClock, TbCircleCheck, TbLock } from "react-icons/tb";
+import formatEditorialDate from "@/common/time/formatEditorialDate";
+import ArticleStructuredData from "@/components/public/ArticleStructuredData";
 
 type PersonaRouteParams = {
   slug: string;
@@ -23,18 +25,6 @@ type PersonaRouteParams = {
 type PersonaPageProps = {
   params: Promise<PersonaRouteParams>;
 };
-
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
-];
-
-function formatStaticDate(dateStr: string) {
-  if (!dateStr) return "September 23, 2024";
-  const [year, month, day] = dateStr.split("-");
-  const monthName = MONTHS[parseInt(month, 10) - 1] || "September";
-  return `${monthName} ${parseInt(day, 10)}, ${year}`;
-}
 
 function getDescription(job: string) {
   return `Learn how ${job}s can easily create and manage a digital will to ensure their online accounts and assets are securely passed on to their chosen beneficiaries.`;
@@ -70,6 +60,11 @@ export default async function PersonaPage({ params }: PersonaPageProps) {
 
   return (
     <div className="w-full bg-cream min-h-screen flex flex-col justify-between text-forest font-gilroy antialiased">
+      <ArticleStructuredData
+        type="Article" url={`https://www.cipherwill.com/i/personas/${persona.slug}`}
+        headline={persona.title} description={getDescription(persona.persona)}
+        datePublished={persona.date || undefined} image="https://www.cipherwill.com/og-img.png"
+      />
       <SmoothPageScroll />
       <Header />
 
@@ -97,7 +92,7 @@ export default async function PersonaPage({ params }: PersonaPageProps) {
 
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-forest/50 font-semibold mb-8 pb-6 border-b border-forest/10">
-              <span>Published {formatStaticDate(persona.date)}</span>
+              <span>Published {formatEditorialDate(persona.date || "2024-09-23")}</span>
               <span className="w-1 h-1 rounded-full bg-forest/20" />
               <span className="flex items-center gap-1.5">
                 <TbClock className="w-4 h-4" />

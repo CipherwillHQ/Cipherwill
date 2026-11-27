@@ -101,8 +101,17 @@ export default function FAQInteractiveSection({
             </div>
           </div>
           <div className="md:col-span-8">
-            <h1 className="text-3xl font-bold font-playfair mb-6">Frequently Asked Questions</h1>
-            <p className="text-neutral-500">Loading answers and interactive interface...</p>
+            {selectedQuestion ? (
+              <>
+                <h1 className="text-3xl font-bold font-playfair mb-6">{selectedQuestion.title}</h1>
+                <p className="text-neutral-500">{selectedQuestion.description}</p>
+              </>
+            ) : (
+              <>
+                <h1 className="text-3xl font-bold font-playfair mb-6">Frequently Asked Questions</h1>
+                <p className="text-neutral-500">Loading answers and interactive interface...</p>
+              </>
+            )}
           </div>
         </div>
       </div>

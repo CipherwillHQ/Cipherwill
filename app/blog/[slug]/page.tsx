@@ -17,6 +17,7 @@ import BlogAd from "./BlogAd";
 import getPost from "./getPost";
 import TableOfContents from "./TableOfContents";
 import { getSupabaseServerClient } from "@/common/supabase/server";
+import ArticleStructuredData from "@/components/public/ArticleStructuredData";
 
 const CoverImage = dynamic(() => import("./CoverImage"));
 
@@ -78,8 +79,15 @@ export default async function BlogPost({ params }) {
     return redirect("/blog");
   }
 
+  const url = `https://www.cipherwill.com/blog/${slug}`;
   return (
     <div>
+      <ArticleStructuredData
+        type="BlogPosting" url={url} headline={title} description={description}
+        image={`https://blogs.cipherwill.com/${slug}/index.png`}
+        datePublished={created_time && Number.isFinite(new Date(created_time).getTime()) ? new Date(created_time).toISOString() : undefined}
+        dateModified={last_edited_time && Number.isFinite(new Date(last_edited_time).getTime()) ? new Date(last_edited_time).toISOString() : undefined}
+      />
       <Header />
       <div className="py-20">
         <div className="text-center max-w-4xl mx-auto p-2 my-8">

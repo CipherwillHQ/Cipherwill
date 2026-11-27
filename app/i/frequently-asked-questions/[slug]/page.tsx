@@ -49,8 +49,24 @@ export default async function FAQPage({ params }) {
   }
   if (!faq) return redirect("/i/frequently-asked-questions");
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: {
+      "@type": "Question",
+      name: faq.title,
+      acceptedAnswer: { "@type": "Answer", text: faq.description },
+    },
+  };
+
   return (
     <div className="w-full min-h-screen bg-cream flex flex-col text-[#2A363B] antialiased">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
 
       {/* Hero Section */}

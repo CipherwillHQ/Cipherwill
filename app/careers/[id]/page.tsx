@@ -11,8 +11,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import Script from "next/script";
-import reactElementToJSXString from "react-element-to-jsx-string";
+import JobStructuredData from "./JobStructuredData";
 import { TbBuilding, TbMapPin, TbBriefcase, TbArrowLeft } from "react-icons/tb";
 
 const title = "Careers | Cipherwill";
@@ -45,43 +44,10 @@ export default async function JobDetails({ params }) {
     return redirect("/careers");
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org/",
-    "@type": "JobPosting",
-    title: job.title,
-    description: reactElementToJSXString(job.about),
-    datePosted: job.datePosted,
-    validThrough: job.validThrough,
-    employmentType: "FULL_TIME",
-    hiringOrganization: {
-      "@type": "Organization",
-      name: "Cipherwill",
-      sameAs: "https://www.cipherwill.com",
-      logo: "https://media.cipherwill.com/hq/images/mkLkn23z_ur7AFekgITAL.png",
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "The Estate, Sivanchetti Gardens",
-        addressLocality: "Bangalore",
-        addressRegion: "KA",
-        postalCode: "560038",
-        addressCountry: "IN",
-      },
-    },
-  };
-
   return (
     <div className="w-full min-h-screen bg-cream text-forest font-gilroy flex flex-col">
       <Header />
-      <Script
-        id="job-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd),
-        }}
-      />
+      <JobStructuredData job={job} />
 
       <main className="flex-grow pt-32 pb-24 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto flex flex-col gap-10">

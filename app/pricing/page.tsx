@@ -12,6 +12,7 @@ import CTA from "@/components/public/CTA";
 import SimplePricing from "@/components/pricing/SimplePricing";
 import FAQs from "@/components/public/FAQs";
 import SmoothPageScroll from "@/components/animated/SmoothPageScroll";
+import structuredData from "@/common/seo/cipherwillStructuredData";
 
 const title = "Plans & Pricing - Cipherwill";
 const description =
@@ -32,6 +33,12 @@ export const metadata = {
 export default function Pricing() {
   return (
     <div className="w-full min-h-screen bg-cream text-forest selection:bg-sage/20 selection:text-forest overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <SmoothPageScroll />
       <Header />
 
