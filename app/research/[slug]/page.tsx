@@ -25,7 +25,9 @@ interface ResearchPageProps {
 }
 
 export async function generateStaticParams() {
-  return researchPieces.map((piece) => ({ slug: piece.slug }));
+  return researchPieces
+    .filter((piece) => piece.slug !== "anthropic-rsa-scale")
+    .map((piece) => ({ slug: piece.slug }));
 }
 
 export async function generateMetadata({ params }: ResearchPageProps): Promise<Metadata> {

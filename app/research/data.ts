@@ -5,8 +5,12 @@
  */
 
 import { ResearchPiece } from "@/types/interfaces";
+import { anthropicRsaScale2026 } from "./data/anthropic-rsa-scale-2026";
 import { postDeathAccountAccess2026 } from "./data/post-death-account-access-2026";
 
-const researchPieces: ResearchPiece[] = [postDeathAccountAccess2026];
+const researchPieces: ResearchPiece[] = [
+  anthropicRsaScale2026,
+  postDeathAccountAccess2026,
+];
 
 export default researchPieces;
