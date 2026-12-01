@@ -5,7 +5,8 @@
  */
 
 import { TbBrandGithub, TbLock, TbShieldCheck } from "react-icons/tb";
-import { BsStarFill, BsStarHalf } from "react-icons/bs";
+import { BsStarFill } from "react-icons/bs";
+import { AGGREGATE_RATING } from "@/common/seo/reviewsData";
 
 export default function TrustStrip() {
   return (
@@ -27,11 +28,11 @@ export default function TrustStrip() {
                 <BsStarFill className="w-4 h-4" />
                 <BsStarFill className="w-4 h-4" />
                 <BsStarFill className="w-4 h-4" />
-                <BsStarHalf className="w-4 h-4" />
+                <BsStarFill className="w-4 h-4" />
               </div>
             </div>
             <p className="font-gilroy font-semibold text-sm text-forest">
-              4.6/5 User Rating
+              {AGGREGATE_RATING.ratingValue}/5 User Rating ({AGGREGATE_RATING.ratingCount})
             </p>
           </div>
 

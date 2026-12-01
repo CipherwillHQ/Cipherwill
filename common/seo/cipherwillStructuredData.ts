@@ -1,5 +1,7 @@
-// Defines Cipherwill’s public organization, website, and application graph.
-// Owns the shared plan offers, not the visible pricing page.
+// Defines Cipherwill's public organization, website, and application graph.
+// Owns the shared plan offers, aggregate rating, and review graph, not visible UI.
+import { AGGREGATE_RATING, USER_REVIEWS } from "./reviewsData";
+
 const siteUrl = "https://www.cipherwill.com";
 const structuredData = {
   "@context": "https://schema.org",
@@ -31,6 +33,28 @@ const structuredData = {
       operatingSystem: "Web",
       description: "A dead man's switch for securing digital assets and transferring critical information to beneficiaries.",
       provider: { "@id": `${siteUrl}/#organization` },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: AGGREGATE_RATING.ratingValue,
+        ratingCount: AGGREGATE_RATING.ratingCount,
+        bestRating: AGGREGATE_RATING.bestRating,
+        worstRating: AGGREGATE_RATING.worstRating,
+      },
+      review: USER_REVIEWS.map((item) => ({
+        "@type": "Review",
+        name: item.title,
+        reviewBody: item.quote,
+        author: {
+          "@type": "Person",
+          name: item.author,
+        },
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: String(item.rating),
+          bestRating: AGGREGATE_RATING.bestRating,
+          worstRating: AGGREGATE_RATING.worstRating,
+        },
+      })),
       offers: [
         {
           "@type": "Offer",

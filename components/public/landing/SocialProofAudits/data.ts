@@ -1,32 +1,10 @@
 /**
- * What it does: Defines static testimonials and auditing credentials for the SocialProofAudits section.
- * What it owns: Client testimonial records, media outlets, and press coverage data.
- * What it does NOT do: Does not render react components.
+ * What it does: Defines auditing credentials and press coverage outlets for the SocialProofAudits section.
+ * What it owns: Media outlet records for press coverage links.
+ * What it does NOT do: Does not render React components or hold user testimonials.
  */
 
 import { PressOutlet } from "@/types/interfaces";
-
-export interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-  avatarText: string;
-}
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote: "Cipherwill gave me immense mental relief. I run a remote software agency with dozens of domain accounts and cold crypto ledger wallets. Now my family has a guaranteed offline decryption path if something happens.",
-    author: "Elena Rostov",
-    role: "Tech Entrepreneur & Mother",
-    avatarText: "ER"
-  },
-  {
-    quote: "Our family estate planning completely ignored our digital lives. Finding Cipherwill resolved everything — my wife can recover primary financial credentials and child memory files without technical stress or legal lockouts.",
-    author: "Abbot Vance",
-    role: "School Teacher & Father",
-    avatarText: "MV"
-  }
-];
 
 export const MEDIA_OUTLETS: PressOutlet[] = [
   {

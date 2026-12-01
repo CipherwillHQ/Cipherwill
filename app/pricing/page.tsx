@@ -10,6 +10,7 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import CTA from "@/components/public/CTA";
 import SimplePricing from "@/components/pricing/SimplePricing";
+import Testimonials from "@/components/public/Testimonials";
 import FAQs from "@/components/public/FAQs";
 import SmoothPageScroll from "@/components/animated/SmoothPageScroll";
 import structuredData from "@/common/seo/cipherwillStructuredData";
@@ -46,6 +47,9 @@ export default function Pricing() {
       <div>
         <SimplePricing />
       </div>
+
+      {/* Verified User Testimonials & Rating */}
+      <Testimonials />
 
       {/* Reassurance FAQ Accordion Section */}
       <FAQs />

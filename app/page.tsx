@@ -18,6 +18,7 @@ import WhatCanYouSecure from "@/components/public/landing/WhatCanYouSecure";
 import UserPersonaMatrix from "@/components/public/landing/UserPersonaMatrix";
 import WhyNow from "@/components/public/landing/WhyNow";
 import Pricing from "@/components/public/landing/Pricing";
+import Testimonials from "@/components/public/Testimonials";
 import SocialProofAudits from "@/components/public/landing/SocialProofAudits";
 import FAQs from "@/components/public/FAQs";
 import CTA from "@/components/public/CTA";
@@ -76,6 +77,8 @@ export default function Home() {
       <WhyNow />
       {/* Pricing solves: Which plan fits my asset size and how much does it cost to secure my digital legacy */}
       <Pricing />
+      {/* Testimonials solves: What real users across regions and use cases say about Cipherwill */}
+      <Testimonials />
       {/* Social Proof and Audits solves: Are real people and independent security experts actually trusting this platform */}
       <SocialProofAudits />
       {/* The FAQ Accordion solves: What about the tiny edge cases and what ifs that are still making me hesitate */}
