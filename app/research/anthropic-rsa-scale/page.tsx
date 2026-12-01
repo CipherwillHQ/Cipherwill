@@ -106,9 +106,11 @@ export default function AnthropicRsaScalePage() {
                   <strong className="text-slate-950 font-bold">Rumor debunked:</strong> No. Neither Anthropic nor Elon Musk&apos;s X thread showed any proof against real encryption. They solved a tiny 1991 puzzle - not your bank, iPhone, or Bitcoin.
                 </p>
                 <div className="font-mono text-xs font-bold text-slate-500">
-                  <time dateTime={piece.publishedAt}>
-                    Published {formatEditorialDate(piece.publishedAt)}
+                  <time dateTime={piece.updatedAt}>
+                    Updated {formatEditorialDate(piece.updatedAt)}
                   </time>
+                  {" · "}
+                  <span>Published {formatEditorialDate(piece.publishedAt)}</span>
                   {" · "}
                   <span>Cipherwill Research</span>
                 </div>

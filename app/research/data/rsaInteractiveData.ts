@@ -133,7 +133,7 @@ export interface PanicStep {
   month: string;
   title: string;
   tag: string;
-  source: "puzzle" | "blog" | "elon";
+  source: "puzzle" | "blog" | "elon" | "dec1";
   summary: string;
   takeaway: string;
 }
@@ -152,21 +152,31 @@ export const PANIC_TIMELINE: PanicStep[] = [
   {
     id: "nov-blog",
     month: "STEP 2 · NOV 24, 2026",
-    title: "A scientist mentioned lab rumors on his blog",
+    title: "A scientist mentioned lab rumors",
     tag: "Scott Aaronson",
     source: "blog",
     summary:
-      "Computer scientist Scott Aaronson replied to a blog comment saying he had heard rumors that AI labs might have unpublished math breakthroughs - while warning it could just be a 'game of telephone.'",
-    takeaway: "He explicitly noted he had seen zero proof that RSA was actually broken.",
+      "On Nov 16, Anthropic privately shared draft math papers with cryptographers. On Nov 24, Scott Aaronson mentioned hearing rumors of lab 'bombshells' - warning it could be a 'game of telephone.'",
+    takeaway: "He clarified no deployed encryption was in imminent danger.",
   },
   {
     id: "nov-x",
     month: "STEP 3 · LATE NOV 2026",
-    title: "Elon Musk's reply on X made it go viral",
-    tag: "Rumor Debunked",
+    title: "Elon Musk's reply on X went viral",
+    tag: "RSA Panic",
     source: "elon",
     summary:
-      "When a post on X claimed an AI lab had cracked RSA-2048, Elon Musk replied that he had 'heard from a few people.' Millions saw the reply, sparking instant panic across crypto and tech.",
-    takeaway: "Cryptographers and Coinbase quickly debunked it: zero proof exists, RSA-2048 is intact, and Bitcoin doesn't even use RSA.",
+      "When a post on X claimed an AI lab cracked RSA-2048, Elon Musk replied he had 'heard from a few people.' Millions saw it, turning private lattice rumors into RSA panic.",
+    takeaway: "Zero proofs against RSA-2048 existed, and Bitcoin doesn't even use RSA.",
+  },
+  {
+    id: "dec-1",
+    month: "STEP 4 · DEC 1, 2026",
+    title: "Anthropic released the real papers",
+    tag: "Official Reveal",
+    source: "dec1",
+    summary:
+      "Anthropic and CIRG published the 4 papers: theoretical quantum math on future 'lattice' standards (ML-KEM & ML-DSA) that only applies at impossibly huge ('galactic') key sizes - while raising confidence in unstructured lattices.",
+    takeaway: "Not RSA, not Bitcoin, and zero practical impact on today's security systems.",
   },
 ];

@@ -67,7 +67,7 @@ export const anthropicRsaScale2026: ResearchPiece = {
   ],
   category: "Cryptography & Long-Term Security",
   publishedAt: "2026-11-30",
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-01",
   readTime: "5 min read",
   sampleSize: "5 Cryptographic Primitives",
   methodology:
@@ -144,6 +144,16 @@ export const anthropicRsaScale2026: ResearchPiece = {
   ],
   citations: [
     {
+      label: "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      source: "CIRG Statement #1 (cirg.org), Nov 30, 2026",
+      url: "https://cirg.org/statements/1/",
+    },
+    {
+      label: "Formal Math & Lattice Proofs Repository",
+      source: "Anthropic (GitHub formal-math/lattices), Dec 1, 2026",
+      url: "https://github.com/anthropics/formal-math/tree/main/lattices",
+    },
+    {
       label: "Factoring RSA-896 with Claude-ported CADO-NFS",
       source: "Stephen A. Weis (saweis.net), September 2026",
       url: "https://saweis.net",
@@ -152,16 +162,6 @@ export const anthropicRsaScale2026: ResearchPiece = {
       label: "Shtetl-Optimized discussion on cryptography rumors",
       source: "Scott Aaronson (scottaaronson.blog), November 2026",
       url: "https://scottaaronson.blog",
-    },
-    {
-      label: "Recommendation for Key Management (NIST SP 800-57)",
-      source: "National Institute of Standards and Technology",
-      url: "https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final",
-    },
-    {
-      label: "Anthropic frontier model security & cryptanalysis research",
-      source: "Anthropic (anthropic.com), 2026",
-      url: "https://www.anthropic.com/research",
     },
   ],
 };
