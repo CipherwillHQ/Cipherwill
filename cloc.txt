@@ -1,22 +1,23 @@
 cloc --exclude-dir=node_modules,.next .
 
-     473 text files.
-     466 unique files.
-      72 files ignored.
+    1008 text files.
+     996 unique files.
+      96 files ignored.
 
-github.com/AlDanial/cloc v 2.04  T=0.89 s (522.3 files/s, 30306.9 lines/s)
+github.com/AlDanial/cloc v 2.12  T=2.10 s (474.2 files/s, 29377.6 lines/s)
 -------------------------------------------------------------------------------
 Language                     files          blank        comment           code
 -------------------------------------------------------------------------------
-TypeScript                     445           1296            844          24327
-JavaScript                       4              9             16            178
-JSON                             6              0              0            134
-CSS                              1             15             17             60
-SVG                              3              0              0             42
-XML                              2              0              0             31
-Markdown                         1             19              0             26
-YAML                             1              1              0             13
-Text                             3              2              0             12
+TypeScript                     945           4290           2887          51326
+Markdown                         9            360              6            996
+SVG                             14              5             19            710
+JavaScript                       7             18             48            342
+CSS                              4             42             30            204
+JSON                             8              0              0            175
+YAML                             1             11              4             69
+Text                             5             15              0             68
+XML                              2              0              0             42
+Dockerfile                       1              6              4             28
 -------------------------------------------------------------------------------
-SUM:                           466           1342            877          24823
+SUM:                           996           4747           2998          53960
 -------------------------------------------------------------------------------
