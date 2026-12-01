@@ -10,7 +10,7 @@ import getTimeAgo from "@/common/time/getTimeAgo";
 import { FULL_HOSTNAME } from "@/common/constant";
 import CTA from "@/components/public/CTA";
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 import parse from "html-react-parser";
 import BlogAd from "./BlogAd";
@@ -46,8 +46,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const { title, description, error } = await getPost(slug);
   if (error) {
-    console.error("error", error);
-    return redirect("/blog");
+    return {};
   }
 
   return {
@@ -76,7 +75,7 @@ export default async function BlogPost({ params }) {
   } = await getPost(slug);
   if (error) {
     console.error("error", error);
-    return redirect("/blog");
+    notFound();
   }
 
   const url = `https://www.cipherwill.com/blog/${slug}`;
