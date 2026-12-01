@@ -9,6 +9,7 @@ import { getExecutorAccessStatus } from "@/common/executor/accessStatus";
 import getTimeRemaining from "@/common/time/getTimeRemaining";
 import { useAccessDetails } from "@/contexts/AccessDetailsContext";
 import DonorDetails from "@/app/executor/[id]/DonorDetails";
+import ExecutorCustomMessage from "./ExecutorCustomMessage";
 import ExecutorStat from "./ExecutorStat";
 import ExecutorSegmentGrid from "./ExecutorSegmentGrid";
 
@@ -26,6 +27,7 @@ export default function ExecutorWillOverview() {
         </p>
       </header>
       <DonorDetails id={accessDetails.user} />
+      <ExecutorCustomMessage message={accessDetails.custom_message} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ExecutorStat label="Access status" value={status.label} description="You can review the information shared with you." icon={<TbShieldCheck />} />
         <ExecutorStat label="Time remaining" value={status.expired ? "Access ended" : getTimeRemaining(Number(accessDetails.expire_at))} description={"Available until " + status.deadlineLabel + "."} icon={<TbCalendarTime />} />

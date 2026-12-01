@@ -37,6 +37,9 @@ export default function ExecutorAccessCard({ access }: { access: AccessDetails }
         <p className="mb-1 text-xs text-neutral-500 dark:text-neutral-400">Digital will of</p>
         <h3 className={"break-words text-lg font-semibold " + (loading ? "animate-pulse" : "")}>{loading ? "Loading name…" : name}</h3>
         {person?.first_name && <p className="mt-1 break-all text-sm text-neutral-500 dark:text-neutral-400">{person.email}</p>}
+        {access.custom_message?.trim() && (
+          <p className="mt-2 text-xs font-medium text-clay">Includes a custom message for you</p>
+        )}
       </div>
       <div className="mt-auto space-y-1 border-t border-default pt-4 text-sm">
         <div className="flex items-center gap-2 text-neutral-500 dark:text-neutral-400">

@@ -407,6 +407,7 @@ export interface AccessDetails {
   id: string;
   beneficiary_id: string;
   user: string;
+  custom_message?: string | null;
   created_at: string;
   expire_at: string;
 }

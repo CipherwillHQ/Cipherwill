@@ -87,3 +87,20 @@ test("deadline equality is treated as expired", () => {
   assert.equal(getExecutorAccessStatus(activeAccess.expire_at, deadline + 1).expired, true);
   assert.equal(getExecutorAccessStatus(activeAccess.expire_at, deadline - 1).deadlineLabel, "1 Jan 2100, 12:00 AM UTC");
 });
+
+test("custom message displays safely on executor overview and card", async () => {
+  const { default: ExecutorDashboard } = await import("./ExecutorDashboard");
+  const { default: ExecutorCustomMessage } = await import("./ExecutorCustomMessage");
+  accessList = [{ ...activeAccess, custom_message: "Line 1\n<script>alert('x')</script>" }];
+  const dashboardMarkup = renderToStaticMarkup(<ExecutorDashboard />);
+  assert.match(dashboardMarkup, /Includes a custom message for you/);
+
+  const messageMarkup = renderToStaticMarkup(
+    <ExecutorCustomMessage message={accessList[0].custom_message} />
+  );
+  assert.match(messageMarkup, /Custom message for you/);
+  assert.match(messageMarkup, /&lt;script&gt;alert\(&#x27;x&#x27;\)&lt;\/script&gt;/);
+  assert.doesNotMatch(messageMarkup, /<script>/);
+  assert.equal(renderToStaticMarkup(<ExecutorCustomMessage message="   " />), "");
+  assert.equal(renderToStaticMarkup(<ExecutorCustomMessage message={null} />), "");
+});

@@ -6,6 +6,7 @@ const GET_ACCESS_DETAILS = gql`
       id
       user
       beneficiary_id
+      custom_message
       created_at
       expire_at
     }
