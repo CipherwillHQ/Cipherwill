@@ -8,7 +8,7 @@ export default function FirstPost({ page }: { page: any }) {
   const slug = page.slug;
   const created = new Date(parseInt(page.created_at));
   const updated = new Date(parseInt(page.updated_at));
-  const banner = `https://blogs.cipherwill.com/${page.slug}/index.png`;
+  const banner = `https://blogs.cipherwill.com/${page.slug}/index.webp`;
   let banner_url = new URL(banner);
   banner_url.search = "";
 

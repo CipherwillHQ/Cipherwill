@@ -25,7 +25,7 @@ export async function GET() {
   const items = (posts ?? []).map((post: Record<string, unknown>) => {
     const pubDate = new Date(Number(post.created_at)).toUTCString();
     const postUrl = `${BASE_URL}/blog/${post.slug}`;
-    const imageUrl = `https://blogs.cipherwill.com/${post.slug}/index.png`;
+    const imageUrl = `https://blogs.cipherwill.com/${post.slug}/index.webp`;
     const description = String(post.meta_desc ?? "");
 
     return `<item>
@@ -34,7 +34,7 @@ export async function GET() {
       <guid isPermaLink="true">${escapeXml(postUrl)}</guid>
       <description>${escapeXml(description)}</description>
       <pubDate>${pubDate}</pubDate>
-      <enclosure url="${escapeXml(imageUrl)}" length="0" type="image/png" />
+      <enclosure url="${escapeXml(imageUrl)}" length="0" type="image/webp" />
     </item>`;
   }).join("\n");
 

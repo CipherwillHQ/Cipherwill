@@ -56,7 +56,7 @@ export async function generateMetadata({
       type: "article",
       title,
       description,
-      images: [`https://blogs.cipherwill.com/${slug}/index.png`],
+      images: [`https://blogs.cipherwill.com/${slug}/index.webp`],
       url: `${FULL_HOSTNAME}/blog/${slug}`,
     },
   };
@@ -83,7 +83,7 @@ export default async function BlogPost({ params }) {
     <div>
       <ArticleStructuredData
         type="BlogPosting" url={url} headline={title} description={description}
-        image={`https://blogs.cipherwill.com/${slug}/index.png`}
+        image={`https://blogs.cipherwill.com/${slug}/index.webp`}
         datePublished={created_time && Number.isFinite(new Date(created_time).getTime()) ? new Date(created_time).toISOString() : undefined}
         dateModified={last_edited_time && Number.isFinite(new Date(last_edited_time).getTime()) ? new Date(last_edited_time).toISOString() : undefined}
       />
@@ -104,7 +104,7 @@ export default async function BlogPost({ params }) {
           </div>
         </div>
         <CoverImage
-          cover={`https://blogs.cipherwill.com/${slug}/index.png`}
+          cover={`https://blogs.cipherwill.com/${slug}/index.webp`}
           title={title}
         />
         <div className="flex justify-center max-w-7xl mx-auto">
