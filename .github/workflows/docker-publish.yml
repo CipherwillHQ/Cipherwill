@@ -4,9 +4,8 @@
 
 name: Publish Docker image
 
+# Disabled automatic push trigger; manual workflow_dispatch only.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
