@@ -1,6 +1,6 @@
 /**
  * Renders published blog articles and their metadata from Supabase and R2.
- * Owns static paths and timed regeneration for refreshed article content.
+ * Owns static paths and build-time static generation for published articles.
  * Does not edit or publish article content.
  */
 
@@ -21,7 +21,7 @@ import ArticleStructuredData from "@/components/public/ArticleStructuredData";
 
 const CoverImage = dynamic(() => import("./CoverImage"));
 
-export const revalidate = 900;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const { client: supabase, error } = getSupabaseServerClient();
