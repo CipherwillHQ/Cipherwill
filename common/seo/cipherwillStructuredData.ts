@@ -11,6 +11,20 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       name: "Cipherwill",
       url: `${siteUrl}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/android-chrome-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      description:
+        "A dead man's switch for securing digital assets and transferring critical information to beneficiaries.",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "support@cipherwill.com",
+        url: `${siteUrl}/support`,
+      },
       sameAs: [
         "https://github.com/CipherwillHQ/Cipherwill",
         "https://x.com/CipherwillHQ",
@@ -47,6 +61,7 @@ const structuredData = {
         author: {
           "@type": "Person",
           name: item.author,
+          jobTitle: item.role,
         },
         reviewRating: {
           "@type": "Rating",
