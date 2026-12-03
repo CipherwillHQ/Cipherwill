@@ -75,12 +75,6 @@ const processors = [
     location: "United States",
     privacyPolicy: "https://posthog.com/privacy",
   },
-  {
-    name: "Sentry",
-    service: "Monitoring",
-    location: "United States",
-    privacyPolicy: "https://sentry.io/privacy/",
-  },
 ];
 
 export default function ThirdPartyProcessors() {

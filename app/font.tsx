@@ -94,6 +94,7 @@ export const gilroy = localFont({
       style: "italic",
     },
   ],
+  preload: false,
   variable: '--font-gilroy',
 });
 
@@ -108,6 +109,7 @@ export const gilroyHeavy = localFont({
       style: "italic",
     },
   ],
+  preload: false,
 });
 
 export const PlayfairDisplay = Playfair_Display({

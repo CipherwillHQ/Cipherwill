@@ -22,7 +22,7 @@ export default function LinkToTheTop({
   }, [pathname, href]);
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} prefetch={false} className={className}>
       {children}
     </Link>
   );

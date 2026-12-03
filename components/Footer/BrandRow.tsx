@@ -5,7 +5,7 @@ import LinkToTheTop from "../public/LinkToTheTop";
 export default function BrandRow() {
   return (
     <div className="flex items-center justify-between gap-4 pt-2">
-      <Link href="/" className="inline-flex">
+      <Link href="/" prefetch={false} className="inline-flex">
         <SymbolicLogo size={38} overrideTheme="dark" />
       </Link>
       <LinkToTheTop

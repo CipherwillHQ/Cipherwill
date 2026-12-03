@@ -80,6 +80,7 @@ export default async function Blog({ searchParams }: BlogListingPageProps) {
           return (
             <Link
               href={`/blog/${slug}`}
+              prefetch={false}
               key={page.id}
               className="border-b last:border-0 sm:last:border sm:border sm:rounded-lg my-8 sm:my-0"
             >
@@ -114,6 +115,7 @@ export default async function Blog({ searchParams }: BlogListingPageProps) {
         <div className="flex justify-center">
           <Link
             href={`/blog?cursor=${next_cursor}`}
+            prefetch={false}
             className="text-center font-semibold hover:underline"
           >
             Load more

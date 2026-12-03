@@ -89,18 +89,21 @@ export default function BottomRow() {
         <div className="flex flex-wrap gap-x-4 gap-y-2 lg:justify-end text-base">
           <Link
             href="/i/terms-of-service"
+            prefetch={false}
             className="text-cream/70 hover:text-cream underline underline-offset-4 decoration-cream/30 hover:decoration-cream/60 transition-colors"
           >
             Terms of Service
           </Link>
           <Link
             href="/i/privacy-policy"
+            prefetch={false}
             className="text-cream/70 hover:text-cream underline underline-offset-4 decoration-cream/30 hover:decoration-cream/60 transition-colors"
           >
             Privacy Policy
           </Link>
           <Link
             href="/i/cookie-policy"
+            prefetch={false}
             className="text-cream/70 hover:text-cream underline underline-offset-4 decoration-cream/30 hover:decoration-cream/60 transition-colors"
           >
             Accessibility

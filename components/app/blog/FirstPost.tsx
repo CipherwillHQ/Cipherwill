@@ -15,7 +15,7 @@ export default function FirstPost({ page }: { page: any }) {
   return (
     <div className="p-4">
       <div className="flex pb-2 sm:pb-12 px-2 mx-auto max-w-7xl">
-        <Link href={`/blog/${slug}`} className="flex flex-col sm:flex-row">
+        <Link href={`/blog/${slug}`} prefetch={false} className="flex flex-col sm:flex-row">
           <Image
             width={500}
             height={1000}

@@ -51,7 +51,7 @@ export default function FAQs() {
             {/* Compact Interactive Stack */}
             <div className="divide-y divide-forest/10">
               {faqList.map((question, idx) => (
-                <Link key={idx} href={`/i/frequently-asked-questions/${question.slug}`}>
+                <Link key={idx} href={`/i/frequently-asked-questions/${question.slug}`} prefetch={false}>
                   <div className="group py-4 flex items-start gap-4 hover:opacity-85 transition-opacity duration-200 cursor-pointer">
                     
                     {/* Small Symbol / Icon */}
@@ -86,6 +86,7 @@ export default function FAQs() {
         <div className="text-center mt-16 sm:mt-20">
           <Link
             href="/i/frequently-asked-questions"
+            prefetch={false}
             className="text-sm sm:text-base font-semibold text-sage hover:text-forest underline transition-colors duration-200 inline-flex items-center gap-1"
           >
             Show all frequently asked questions →

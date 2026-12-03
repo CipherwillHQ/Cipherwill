@@ -11,7 +11,7 @@ export function WorksMenuDesktop() {
     <div className="flex flex-col md:flex-row gap-6 p-2 text-forest max-w-3xl">
       {/* Left Pane: Single Column List */}
       <div className="flex-1 flex flex-col gap-1 min-w-[320px]">
-        <Link href={"/how-it-works"} className="group">
+        <Link href={"/how-it-works"} prefetch={false} className="group">
           <div className="hover:bg-neutral-100/70 p-3 rounded-xl transition-all duration-200">
             <div className="font-semibold text-base text-forest group-hover:text-primary transition-colors">
               Platform Overview
@@ -21,7 +21,7 @@ export function WorksMenuDesktop() {
             </div>
           </div>
         </Link>
-        <Link href={"/i/how-execution-timeline-works"} className="group">
+        <Link href={"/i/how-execution-timeline-works"} prefetch={false} className="group">
           <div className="hover:bg-neutral-100/70 p-3 rounded-xl transition-all duration-200">
             <div className="font-semibold text-base text-forest group-hover:text-primary transition-colors">
               Will Execution
@@ -31,7 +31,7 @@ export function WorksMenuDesktop() {
             </div>
           </div>
         </Link>
-        <Link href={"/how-factors-work"} className="group">
+        <Link href={"/how-factors-work"} prefetch={false} className="group">
           <div className="hover:bg-neutral-100/70 p-3 rounded-xl transition-all duration-200">
             <div className="font-semibold text-base text-forest group-hover:text-primary transition-colors">
               Security Factors
@@ -41,7 +41,7 @@ export function WorksMenuDesktop() {
             </div>
           </div>
         </Link>
-        <Link href={"/i/cascade-encryption"} className="group">
+        <Link href={"/i/cascade-encryption"} prefetch={false} className="group">
           <div className="hover:bg-neutral-100/70 p-3 rounded-xl transition-all duration-200">
             <div className="font-semibold text-base text-forest group-hover:text-primary transition-colors">
               Encryption Layers
@@ -51,7 +51,7 @@ export function WorksMenuDesktop() {
             </div>
           </div>
         </Link>
-        <Link href={"/i/time-capsule-encryption"} className="group">
+        <Link href={"/i/time-capsule-encryption"} prefetch={false} className="group">
           <div className="hover:bg-neutral-100/70 p-3 rounded-xl transition-all duration-200">
             <div className="font-semibold text-base text-forest group-hover:text-primary transition-colors">
               Time Capsule
@@ -73,7 +73,7 @@ export function WorksMenuDesktop() {
             Your data is encrypted client-side. We can never read your keys or see your data.
           </p>
         </div>
-        <Link href="/app" className="font-semibold text-sm text-primary hover:text-primary-700 mt-4 inline-flex items-center transition-colors">
+        <Link href="/app" prefetch={false} className="font-semibold text-sm text-primary hover:text-primary-700 mt-4 inline-flex items-center transition-colors">
           Get Started →
         </Link>
       </div>
@@ -84,11 +84,11 @@ export function WorksMenuDesktop() {
 export function WorksMenuMobile() {
   return (
     <div className="p-2 flex flex-col gap-2 font-medium">
-      <Link href={"/how-it-works"}>Platform Overview</Link>
-      <Link href={"/i/how-execution-timeline-works"}>Will Execution</Link>
-      <Link href={"/how-factors-work"}>Security Factors</Link>
-      <Link href={"/i/cascade-encryption"}>Encryption Layers</Link>
-      <Link href={"/i/time-capsule-encryption"}>Time Capsule Encryption</Link>
+      <Link href={"/how-it-works"} prefetch={false}>Platform Overview</Link>
+      <Link href={"/i/how-execution-timeline-works"} prefetch={false}>Will Execution</Link>
+      <Link href={"/how-factors-work"} prefetch={false}>Security Factors</Link>
+      <Link href={"/i/cascade-encryption"} prefetch={false}>Encryption Layers</Link>
+      <Link href={"/i/time-capsule-encryption"} prefetch={false}>Time Capsule Encryption</Link>
     </div>
   );
 }

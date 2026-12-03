@@ -11,15 +11,15 @@ const upgradeHeaders = require("./common/billing/upgradeHeaders");
 const siteCacheHeaders = [
   {
     key: "Cache-Control",
-    value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    value: "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
   },
   {
     key: "CDN-Cache-Control",
-    value: "public, s-maxage=3600, stale-while-revalidate=86400",
+    value: "public, s-maxage=86400, stale-while-revalidate=604800",
   },
   {
     key: "Vercel-CDN-Cache-Control",
-    value: "public, s-maxage=3600, stale-while-revalidate=86400",
+    value: "public, s-maxage=86400, stale-while-revalidate=604800",
   },
 ];
 
@@ -35,7 +35,7 @@ const nextConfig = {
         headers: siteCacheHeaders,
       },
       {
-        source: "/:path((?!app(?:/|$)|executor(?:/|$)).+)",
+        source: "/:path((?!app(?:/|$)|executor(?:/|$)|_next(?:/|$)|upgrade(?:/|$)|feed\\.xml(?:/|$)|i/live-status(?:/|$)).+)",
         headers: siteCacheHeaders,
       },
       {
@@ -130,43 +130,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-
-// Injected content via Sentry wizard below
-
-const { withSentryConfig } = require("@sentry/nextjs");
-
-module.exports = withSentryConfig(module.exports, {
-  // For all available options, see:
-  // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
-  // auto injected by vercel on prod
-  // org: "*****",
-  // project: "****",
-
-  // Silence Sentry build plugin logs (including source map file upload logs)
-  silent: true,
-
-  // For all available options, see:
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-
-  // Upload a larger set of source maps for prettier stack traces (increases build time)
-  widenClientFileUpload: true,
-
-  // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-  // This can increase your server load as well as your hosting bill.
-  // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-  // side errors will fail.
-  tunnelRoute: "/monitoring",
-
-  webpack: {
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    treeshake: {
-      removeDebugLogging: true,
-    },
-    // Enables automatic instrumentation of Vercel Cron Monitors.
-    // See the following for more information:
-    // https://docs.sentry.io/product/crons/
-    // https://vercel.com/docs/cron-jobs
-    automaticVercelMonitors: true,
-  },
-});

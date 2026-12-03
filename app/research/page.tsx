@@ -89,6 +89,7 @@ export default function ResearchIndexPage() {
               <Link
                 key={piece.slug}
                 href={`/research/${piece.slug}`}
+                prefetch={false}
                 className="group py-7 px-2 sm:px-4 hover:bg-parchment/55 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
               >
                 <div className="lg:col-span-2 flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-forest/50">

@@ -25,25 +25,12 @@ import CTA from "@/components/public/CTA";
 import Footer from "@/components/Footer";
 import structuredData from "@/common/seo/cipherwillStructuredData";
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: {
-  params: any;
-  searchParams: Promise<{ og_img?: string }>;
-}): Promise<Metadata> {
-  const { og_img } = await searchParams;
-  let cover = "/og-img.png";
-  if (og_img && og_img.startsWith("https://media.cipherwill.com")) {
-    cover = og_img;
-  }
-  return {
-    openGraph: {
-      images: [cover],
-      url: `${FULL_HOSTNAME}/`,
-    },
-  };
-}
+export const metadata: Metadata = {
+  openGraph: {
+    images: ["/og-img.png"],
+    url: `${FULL_HOSTNAME}/`,
+  },
+};
 
 export default function Home() {
   return (
