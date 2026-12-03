@@ -133,7 +133,7 @@ export interface PanicStep {
   month: string;
   title: string;
   tag: string;
-  source: "puzzle" | "blog" | "elon" | "dec1";
+  source: "puzzle" | "blog" | "elon" | "dec1" | "dec2";
   summary: string;
   takeaway: string;
 }
@@ -178,5 +178,15 @@ export const PANIC_TIMELINE: PanicStep[] = [
     summary:
       "Anthropic and CIRG published the 4 papers: theoretical quantum math on future 'lattice' standards (ML-KEM & ML-DSA) that only applies at impossibly huge ('galactic') key sizes - while raising confidence in unstructured lattices.",
     takeaway: "Not RSA, not Bitcoin, and zero practical impact on today's security systems.",
+  },
+  {
+    id: "dec-2",
+    month: "STEP 5 · DEC 2, 2026",
+    title: "8 tech giants & US agencies back PQC",
+    tag: "Joint Statement",
+    source: "dec2",
+    summary:
+      "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle backed a joint ONCD, NSA, and CISA statement confirming recent AI math advances pose no immediate, widespread threat while urging faster migration to NIST post-quantum standards.",
+    takeaway: "Today's encryption holds, and long-term data should migrate early to AES-256 and NIST PQC.",
   },
 ];

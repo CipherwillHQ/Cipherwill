@@ -101,7 +101,7 @@ export default function AnthropicRsaScalePage() {
                   Did Anthropic Break Internet Encryption?
                 </h1>
                 <p className="text-base sm:text-xl text-slate-600 leading-relaxed">
-                  <strong className="text-slate-950 font-bold">Rumor debunked:</strong> No. Neither Anthropic nor Elon Musk&apos;s X thread showed any proof against real encryption. They solved a tiny 1991 puzzle - not your bank, iPhone, or Bitcoin.
+                  <strong className="text-slate-950 font-bold">Rumor debunked:</strong> No. Anthropic&apos;s Dec 1 papers and the Dec 2 joint statement from 8 tech giants and U.S. cyber agencies (ONCD, NSA, CISA) confirmed no immediate threat to real encryption. They solved a tiny 1991 puzzle - not your bank, iPhone, or Bitcoin.
                 </p>
                 <div className="font-mono text-xs font-bold text-slate-500">
                   <time dateTime={piece.updatedAt}>

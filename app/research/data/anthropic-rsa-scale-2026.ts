@@ -9,7 +9,7 @@ import { ResearchPiece } from "@/types/interfaces";
 export interface CryptoTimelineEvent {
   date: string;
   title: string;
-  badge: "Verified Flaw" | "Engineering Record" | "Unverified Rumor";
+  badge: "Verified Flaw" | "Engineering Record" | "Unverified Rumor" | "Official Statement";
   tone: "warn" | "info" | "rumor";
   summary: string;
   impactOnRsa2048: string;
@@ -36,7 +36,7 @@ export const CRYPTO_RUMOR_TIMELINE: CryptoTimelineEvent[] = [
       "No new factoring math. Shows RSA-1024 is exposed, while RSA-2048 remains ~34 billion times harder.",
   },
   {
-    date: "Nov 24–26, 2026",
+    date: "Nov 24-26, 2026",
     title: "Scott Aaronson blog rumors on 'Factoring in P'",
     badge: "Unverified Rumor",
     tone: "rumor",
@@ -45,6 +45,16 @@ export const CRYPTO_RUMOR_TIMELINE: CryptoTimelineEvent[] = [
     impactOnRsa2048:
       "Unverified. Neither Anthropic nor OpenAI has published or confirmed any RSA-breaking algorithm.",
   },
+  {
+    date: "Dec 2, 2026",
+    title: "8 tech giants & ONCD/NSA/CISA issue PQC joint statements",
+    badge: "Official Statement",
+    tone: "info",
+    summary:
+      "Following Anthropic's Dec 1 lattice papers, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle backed a joint ONCD, NSA, and CISA statement confirming no immediate, widespread threat while urging faster NIST PQC migration.",
+    impactOnRsa2048:
+      "No practical RSA-2048 break; reinforces accelerating the transition to NIST PQC standards and AES-256.",
+  },
 ];
 
 export const anthropicRsaScale2026: ResearchPiece = {
@@ -52,22 +62,22 @@ export const anthropicRsaScale2026: ResearchPiece = {
   title: "Did Anthropic Break RSA? The Math Scale from RSA-896 to AES-256",
   shortTitle: "Did Anthropic Break RSA? RSA-896 to AES-256 Scale (2026)",
   subtitle:
-    "Separating the September 2026 RSA-896 GPU benchmark from the November 2026 polynomial-time rumors - and what Harvest Now, Decrypt Later means for multi-decade secrets.",
+    "Separating the Sept 2026 RSA-896 GPU benchmark and Dec 1-2 lattice and PQC joint statements from RSA-2048 panic - and what it means for multi-decade secrets.",
   metaTitle:
     "Did Anthropic Break RSA? RSA-896 vs RSA-2048 & AES-256 Scale (2026) | Cipherwill Research",
   metaDescription:
-    "Interactive breakdown of Anthropic's Sept 2026 RSA-896 factorization (~30 GPU-years), the Nov 2026 Scott Aaronson rumors, and the exact mathematical gap to RSA-2048, secp256k1, and AES-256.",
+    "Interactive breakdown of Anthropic's Sept 2026 RSA-896 factorization, Dec 1 lattice papers, the Dec 2 joint PQC statement with ONCD/NSA/CISA, and the gap to RSA-2048 and AES-256.",
   keywords: [
     "Anthropic RSA 896",
     "did Anthropic break RSA",
-    "Scott Aaronson factoring rumors 2026",
+    "Anthropic joint statement post-quantum cryptography",
     "RSA-896 vs RSA-2048 GPU years",
     "Harvest Now Decrypt Later digital will",
     "secp256k1 AES-256 post quantum risk",
   ],
   category: "Cryptography & Long-Term Security",
   publishedAt: "2026-11-30",
-  updatedAt: "2026-12-01",
+  updatedAt: "2026-12-03",
   readTime: "5 min read",
   sampleSize: "5 Cryptographic Primitives",
   methodology:
@@ -89,7 +99,7 @@ export const anthropicRsaScale2026: ResearchPiece = {
       value: "0 Proofs",
       label: "Confirmed RSA-2048 breaks",
       context:
-        "Late-November 2026 rumors remain unverified; no lab has published a polynomial-time factoring algorithm.",
+        "CIRG Statement #1 and the Dec 2 ONCD/NSA/CISA + 8-company joint statement confirmed no immediate or widespread threat to deployed encryption.",
     },
     {
       value: "2^128 ops",
@@ -129,7 +139,7 @@ export const anthropicRsaScale2026: ResearchPiece = {
     {
       question: "Did Anthropic break RSA-2048?",
       answer:
-        "No. As of November 30, 2026, neither Anthropic nor OpenAI has published or confirmed any breakthrough that breaks RSA-2048. Stephen Weis's verified September 2026 milestone factored RSA-896 (896 bits) using standard GNFS math ported to GPUs.",
+        "No. Both Anthropic's Dec 1 lattice papers and the Dec 2 joint statement by ONCD, NSA, CISA, and eight major tech companies (including Anthropic, OpenAI, Google, Apple, and Microsoft) confirmed recent AI advances do not pose an immediate or widespread threat to deployed encryption. Stephen Weis's Sept 2026 milestone factored RSA-896 using standard GNFS math on GPUs.",
     },
     {
       question: "Are Bitcoin or Ethereum (secp256k1) private keys threatened by RSA-896?",
@@ -143,6 +153,16 @@ export const anthropicRsaScale2026: ResearchPiece = {
     },
   ],
   citations: [
+    {
+      label: "Joint statement on transition to post-quantum cryptography",
+      source: "Anthropic, Amazon, Apple, Cloudflare, Google, Microsoft, OpenAI & Oracle (Dec 2, 2026)",
+      url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+    },
+    {
+      label: "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities",
+      source: "ONCD, NSA & CISA (cisa.gov), Dec 2, 2026",
+      url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    },
     {
       label: "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
       source: "CIRG Statement #1 (cirg.org), Nov 30, 2026",
