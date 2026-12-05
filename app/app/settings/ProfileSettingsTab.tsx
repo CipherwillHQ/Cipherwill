@@ -73,8 +73,9 @@ export default function ProfileSettingsTab() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-sm pb-4 max-w-md">
               This will deactivate your account and delete your vault data,
-              beneficiary access, friends, and beneficiaries. Your other account
-              information will be retained.
+              beneficiary access, friends, and beneficiaries. Any active
+              subscription will be canceled at the end of the current billing
+              period.
             </div>
             <FeedbackConfirmationButton
               options={[

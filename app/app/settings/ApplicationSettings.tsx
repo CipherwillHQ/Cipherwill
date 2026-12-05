@@ -78,7 +78,8 @@ export default function ApplicationSettings() {
           <div>Delete My Account</div>
           <div className="text-sm text-gray-500">
             This will deactivate your account and delete your vault data and
-            beneficiary connections. Your other account information will be retained.
+            beneficiary connections. Any active subscription will be canceled at
+            the end of the current billing period.
           </div>
         </div>
         <button
