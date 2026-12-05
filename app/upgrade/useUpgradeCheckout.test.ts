@@ -189,7 +189,7 @@ test("ignores Paddle events after the upgrade screen unmounts", async () => {
 test("blocks checkout and notifies Flutter when backend reports an existing subscription", async () => {
   const previousApiHost = process.env.NEXT_PUBLIC_API_HOST;
   const previousFetch = globalThis.fetch;
-  process.env.NEXT_PUBLIC_API_HOST = "https://api.cipherwill.com/v1/";
+  process.env.NEXT_PUBLIC_API_HOST = "https://api.stack.cipherwill.com/v1/";
   globalThis.fetch = mock.fn(async () => ({
     ok: true,
     json: async () => ({ allowed: false, status: "active", reason: "Already subscribed" }),
