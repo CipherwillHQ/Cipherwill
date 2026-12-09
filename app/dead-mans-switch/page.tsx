@@ -12,14 +12,18 @@ import Header from "@/components/Header";
 import CTA from "@/components/public/CTA";
 import Link from "next/link";
 import DeadMansSwitchFlow from "./DeadMansSwitchFlow";
+import DeadMansSwitchGuides from "./DeadMansSwitchGuides";
 
-const title = "End-to-End Encrypted Dead Man's Switch - Cipherwill";
+const title = "End-to-End Encrypted Dead Man's Switch & Email Release - Cipherwill";
 const description =
-  "Cipherwill is an End-to-End Encrypted Dead Man's Switch, securely automating asset transfers to loved ones when you're gone, with advanced encryption and ease.";
+  "Cipherwill is an end-to-end encrypted dead man's switch that automates email check-ins, beneficiary notifications, and secure digital asset transfers when you're gone.";
 
 export const metadata = {
   title,
   description,
+  alternates: {
+    canonical: `${FULL_HOSTNAME}/dead-mans-switch`,
+  },
   openGraph: {
     type: "website",
     title,
@@ -64,30 +68,40 @@ export default function DeadMansSwitch() {
 
       {/* Security Context Grid */}
       <section className="px-4 py-12 max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-medium">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-medium">
           {/* Box 1 */}
           <div className="bg-white border border-forest/10 rounded-2xl p-6 md:p-8 shadow-level-1">
             <h2 className="font-playfair text-2xl font-bold text-forest mb-4">
               What is a Dead Man's Switch?
             </h2>
             <p className="text-forest/70 text-sm sm:text-base leading-relaxed">
-              A dead man's switch is an automated security system that activates if the operator becomes inactive or incapacitated. In the digital age, your assets (passwords, bank files, wallets, keys) risk becoming trapped in digital vaults forever. Cipherwill steps in autonomously, bypassing legal or technical roadblocks to pass on keys to those you care about.
+              A dead man's switch is an automated security system that activates if you become inactive or incapacitated. In the digital age, passwords, bank files, wallets, and keys risk being locked away forever. Cipherwill steps in automatically so trusted loved ones receive access without legal or technical roadblocks.
             </p>
           </div>
 
           {/* Box 2 */}
           <div className="bg-white border border-forest/10 rounded-2xl p-6 md:p-8 shadow-level-1">
             <h2 className="font-playfair text-2xl font-bold text-forest mb-4">
+              Dead Man's Switch Email Alerts
+            </h2>
+            <p className="text-forest/70 text-sm sm:text-base leading-relaxed">
+              Looking for a reliable dead man's switch email system? Cipherwill sends scheduled check-in reminders to you first with clear grace periods. Only if you miss every confirmation window does it email your designated beneficiaries with instructions to unlock their encrypted vault.
+            </p>
+          </div>
+
+          {/* Box 3 */}
+          <div className="bg-white border border-forest/10 rounded-2xl p-6 md:p-8 shadow-level-1">
+            <h2 className="font-playfair text-2xl font-bold text-forest mb-4">
               The Power of Local Encryption
             </h2>
             <p className="text-forest/70 text-sm sm:text-base leading-relaxed">
-              When storing digital secrets, encryption is your shield. Cipherwill locks your data directly on your phone or computer. The payload is sealed with a dual-key system so that even if intercepted, it remains completely unreadable to our servers or unauthorized actors. Only when your switch triggers does your beneficiary receive the proper keys to open it.
+              When storing digital secrets, encryption is your shield. Cipherwill locks your data directly on your phone or computer with dual-key cascade encryption so our servers cannot read your secrets. Only when your switch triggers does your beneficiary receive the key to open it.
             </p>
             <Link
               href="/how-factors-work"
               className="inline-block mt-4 text-xs font-mono font-bold uppercase tracking-wider text-primary hover:text-primary-700 underline"
             >
-              Verify Encryption Matrix →
+              Verify Encryption Matrix
             </Link>
           </div>
         </div>
@@ -137,6 +151,7 @@ export default function DeadMansSwitch() {
         </div>
       </section>
 
+      <DeadMansSwitchGuides />
       <CTA />
       <Footer />
     </div>
