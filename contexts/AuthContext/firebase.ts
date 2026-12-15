@@ -2,7 +2,7 @@
 // Owns the Firebase project configuration.
 // Does not render authentication screens or pass tokens through URLs.
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_KEY,
@@ -17,6 +17,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig, "project-cipherwill");
 
 export const authApp = getAuth(app);
+
+const authEmulatorUrl = process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL;
+if (authEmulatorUrl && !authApp.emulatorConfig) {
+  connectAuthEmulator(authApp, authEmulatorUrl, { disableWarnings: true });
+}
 
 export const privateRoutes = [
   "/app",

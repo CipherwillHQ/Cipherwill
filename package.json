@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "playwright test",
+    "test:e2e:local": "node scripts/run-local-e2e.mjs",
     "prebuild": "tsx checks/prebuild-checks.ts",
     "postbuild": "next-sitemap",
     "test:dev": "cross-env NODE_ENV=test next dev",
