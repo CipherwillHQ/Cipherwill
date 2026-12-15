@@ -52,7 +52,7 @@ export default function InvitationBox({
       const outcome = data.inviteUser.invitation_email;
       const message = invitationFeedback(outcome);
       if (sendEmail) setHasAttemptedEmail(true);
-      if (outcome.status === "failed" || (sendEmail && outcome.status === "skipped" && !isQuotaSkippedInvitation(outcome) && data.inviteUser.__typename !== "User")) {
+      if (outcome.status === "failed" || (sendEmail && outcome.status === "skipped" && !isQuotaSkippedInvitation(outcome) && data.inviteUser.__typename !== "PublicUser")) {
         setFeedback(message);
         return;
       }

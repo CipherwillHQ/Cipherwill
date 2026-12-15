@@ -8,7 +8,7 @@ const GET_PERSON_BY_IDS = gql`
   query GET_PERSON_BY_IDS($list: [ID!]!) {
     getPersonByIds(list: $list) {
       __typename
-      ... on User {
+      ... on PublicUser {
         id
         email
         first_name

@@ -21,7 +21,7 @@ export function createOperationHandlers(client: ApolloClient, session: GuidanceS
       const response = await client.query<{ searchPerson: GuidancePerson[] }>({
         query: SEARCH_PERSON, variables: { email }, fetchPolicy: "no-cache",
       });
-      return response.data?.searchPerson.find(person => person.__typename === "User") ?? null;
+      return response.data?.searchPerson.find(person => person.__typename === "PublicUser") ?? null;
     },
     migrate_beneficiary: async ({ personId }, signal) => {
       if (typeof personId !== "string") throw new Error("Missing beneficiary ID");

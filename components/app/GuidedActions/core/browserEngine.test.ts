@@ -81,7 +81,7 @@ test("declining an invitation skips anonymity without losing the false answer", 
 
 test("existing account bypasses guest questions after one lookup", async () => {
   const { engine, calls } = setup(readyAccount, {
-    runOperation: async () => ({ id: "person-1", email: "existing@example.com", __typename: "User" }),
+    runOperation: async () => ({ id: "person-1", email: "existing@example.com", __typename: "PublicUser" }),
   });
   await engine.initialize();
   await engine.submit("existing@example.com");

@@ -7,7 +7,7 @@ export interface Person {
   email: string;
   first_name?: string;
   last_name?: string;
-  __typename?: "User" | "Guest";
+  __typename?: "PublicUser" | "Guest";
 }
 
 export interface GetPersonByIdsData {

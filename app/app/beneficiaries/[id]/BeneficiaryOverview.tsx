@@ -16,7 +16,7 @@ export default function BeneficiaryOverview({
   person: Person;
 }) {
   const addedAt = Number(beneficiary.created_at);
-  const isMember = person.__typename === "User";
+  const isMember = person.__typename === "PublicUser";
   const isGuest = person.__typename === "Guest";
 
   return (

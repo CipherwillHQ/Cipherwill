@@ -17,7 +17,7 @@ const INVITE_USER = gql`
       send_email: $send_email
       anonymous_invite: $anonymous_invite
     ) {
-      ... on User {
+      ... on PublicUser {
         id
         email
         first_name

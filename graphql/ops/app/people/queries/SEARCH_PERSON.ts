@@ -3,7 +3,7 @@ import { gql } from "@apollo/client";
 const SEARCH_PERSON = gql`
   query SEARCH_PERSON($email: String!) {
     searchPerson(email: $email) {
-      ... on User {
+      ... on PublicUser {
         id
         email
         first_name

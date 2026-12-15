@@ -15,7 +15,7 @@ export default function BeneficiarySecurityStatus({
   beneficiaryId: string;
   accountType: Person["__typename"];
 }) {
-  const isMember = accountType === "User";
+  const isMember = accountType === "PublicUser";
   const { data, loading, error } = useQuery<GetBeneficiaryFactorsQuery>(
     GET_BENEFICIARY_FACTORS,
     { skip: !isMember, fetchPolicy: "network-only" }

@@ -16,7 +16,7 @@ const beneficiary: SmartWillBeneficiary = {
   publicKey: "test-key", created_at: "1792348200000", custom_message: "Take care.\nLove always.",
 };
 const person: Person = {
-  id: "person-1", first_name: "Asha", last_name: "Shah", email: "asha@example.com", __typename: "User",
+  id: "person-1", first_name: "Asha", last_name: "Shah", email: "asha@example.com", __typename: "PublicUser",
 };
 let beneficiaries = { data: { getSmartWillBeneficiaries: [beneficiary] }, loading: false, error: undefined as Error | undefined };
 let people = { data: { getPersonByIds: [person] }, loading: false, error: undefined as Error | undefined };
