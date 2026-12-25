@@ -1,12 +1,13 @@
 /**
  * Configures Next.js build, routes, and public response headers.
- * Owns CDN caching rules for public routes and static assets.
+ * Owns CDN caching rules, including the shorter blog article cache.
  * Does not edit or publish blog content.
  */
 
 const { version } = require("./package.json");
 const path = require('path')
 const upgradeHeaders = require("./common/billing/upgradeHeaders");
+const canonicalRedirects = require("./common/url/canonicalRedirects");
 
 const siteCacheHeaders = [
   {
@@ -23,10 +24,29 @@ const siteCacheHeaders = [
   },
 ];
 
+const blogArticleCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=0, s-maxage=900, stale-while-revalidate=60",
+  },
+  {
+    key: "CDN-Cache-Control",
+    value: "public, s-maxage=900, stale-while-revalidate=60",
+  },
+  {
+    key: "Vercel-CDN-Cache-Control",
+    value: "public, s-maxage=900, stale-while-revalidate=60",
+  },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: "standalone",
   turbopack: {
     root: path.join(__dirname, "."),
+  },
+  async redirects() {
+    return canonicalRedirects;
   },
   async headers() {
     return [
@@ -37,6 +57,10 @@ const nextConfig = {
       {
         source: "/:path((?!app(?:/|$)|executor(?:/|$)|_next(?:/|$)|upgrade(?:/|$)|feed\\.xml(?:/|$)|i/live-status(?:/|$)).+)",
         headers: siteCacheHeaders,
+      },
+      {
+        source: "/blog/:slug",
+        headers: blogArticleCacheHeaders,
       },
       {
         source: "/image/:path*",
