@@ -5,6 +5,10 @@ import assert from "node:assert/strict";
 import { mock, test } from "node:test";
 import { pathToFileURL } from "node:url";
 
+// postHogClient reads its token and build env when imported/called below.
+process.env.NEXT_PUBLIC_POSTHOG_KEY = "phc_test_token";
+process.env.NEXT_PUBLIC_BUILD_ENV = "test";
+
 const order: string[] = [];
 const fakePostHog = {
   init: mock.fn(() => {

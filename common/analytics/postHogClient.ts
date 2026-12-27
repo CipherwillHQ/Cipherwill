@@ -1,6 +1,7 @@
 // Owns the lazy PostHog singleton and the queue for calls made before init.
-// Does not schedule deferred loading or evaluate feature flags.
+// Does not schedule deferred loading, evaluate feature flags, or initialize without a token or in development.
 import type { PostHog } from "posthog-js";
+import { BUILD_ENV } from "../constant";
 
 type PostHogClient = Pick<PostHog, "init" | "identify" | "capture" | "reset">;
 
@@ -24,6 +25,13 @@ let generation = 0;
 let resetPendingAfterInit = false;
 const pendingCalls: QueuedCall[] = [];
 
+const disabledClient = {
+  init: () => undefined,
+  identify: () => undefined,
+  capture: () => undefined,
+  reset: () => undefined,
+} as unknown as PostHogClient;
+
 function flushPendingCalls(activeClient: PostHogClient) {
   const queued = pendingCalls.splice(
     0,
@@ -42,11 +50,20 @@ function flushPendingCalls(activeClient: PostHogClient) {
 export function initPostHog(): Promise<PostHogClient> {
   if (clientPromise) return clientPromise;
 
+  const apiKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+  if (!apiKey || BUILD_ENV === "development") {
+    client = disabledClient;
+    resetPendingAfterInit = false;
+    pendingCalls.length = 0;
+    clientPromise = Promise.resolve(disabledClient);
+    return clientPromise;
+  }
+
   clientPromise = import("posthog-js")
     .then((posthogModule) => {
       const activeClient = (posthogModule.default ??
         posthogModule) as unknown as PostHogClient;
-      activeClient.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
+      activeClient.init(apiKey, {
         api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
         ui_host: "https://us.posthog.com",
         defaults: "2025-05-24",

@@ -1,8 +1,9 @@
 // Provides a singleton PostHog Node client and request error reporting helper.
 // Owns server-side exception forwarding and cookie/header distinctId extraction.
-// Does not run in the browser or handle Edge runtime initialization.
+// Does not run in the browser, handle Edge initialization, or initialize in development.
 import type { Instrumentation } from "next";
 import { PostHog } from "posthog-node";
+import { BUILD_ENV } from "../constant";
 
 let posthogServerInstance: PostHog | null = null;
 
@@ -32,7 +33,7 @@ export function extractPostHogDistinctId(
 
 export function getPostHogServer(): PostHog | null {
   const apiKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (!apiKey) return null;
+  if (!apiKey || BUILD_ENV === "development") return null;
 
   if (!posthogServerInstance) {
     posthogServerInstance = new PostHog(apiKey, {
