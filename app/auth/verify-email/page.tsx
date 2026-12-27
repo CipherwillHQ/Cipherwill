@@ -16,7 +16,6 @@ export default function VerifyEmail() {
   const { isLoading, user, getIdToken, logout, authStatusError } = useAuth();
   const client = useApolloClient();
   const router = useRouter();
-  const attempted = useRef(false);
   const checkingRef = useRef(false);
   const completedRef = useRef(false);
   const [emailSent, setEmailSent] = useState(false);
@@ -92,18 +91,11 @@ export default function VerifyEmail() {
   }, [user?.uid]);
 
   useEffect(() => {
-    if (user?.signupPending && !attempted.current) {
-      attempted.current = true;
-      void send();
-    }
-  }, [user?.signupPending, send]);
-
-  useEffect(() => {
     if (user?.emailVerified) void check();
   }, [user?.emailVerified, check]);
 
   if (authStatusError) return <main>Unable to check your account. Please reload and try again.</main>;
-  if (isLoading || !user) return <main>Loading verification details...</main>;
+  if (isLoading || !user) return <main className="flex min-h-dvh items-center justify-center px-5 py-6 text-center">Loading verification details...</main>;
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-cream px-5 py-6 text-forest">
@@ -119,12 +111,13 @@ export default function VerifyEmail() {
               {emailSent ? "Check your inbox." : "Verify your email."}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-forest/70" aria-live="polite">
-              {emailSent ? "We sent a link and code to" : "Use a link or code to verify"}{" "}
+              {emailSent ? "We sent a link and code to" : "We'll send a link and code to"}{" "}
               <span className="break-all font-semibold text-forest">{user.email}</span>.
             </p>
             {emailSent && <p className="mt-2 text-sm text-forest/60">Enter the code or open the link. Check spam if needed.</p>}
             {error && <p role="alert" className="mt-4 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error">{error}</p>}
 
+            {emailSent && (
             <form className="mt-5" onSubmit={(event) => { event.preventDefault(); void submitCode(); }}>
               <label htmlFor="verification-code" className="text-sm font-semibold">Verification code</label>
               <div className="mt-2 flex gap-2">
@@ -137,16 +130,19 @@ export default function VerifyEmail() {
                 </button>
               </div>
             </form>
+            )}
 
             <div className="mt-5 flex gap-2">
               <button type="button" disabled={sending} onClick={send}
                 className={`min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${emailSent ? "border border-forest/20 text-forest hover:bg-forest/5" : "bg-primary-800 text-white hover:bg-primary-700"}`}>
-                {sending ? "Sending..." : emailSent ? "Resend email" : "Send email"}
+                {sending ? "Sending..." : emailSent ? "Resend email" : "Send Email"}
               </button>
+              {emailSent && (
               <button type="button" aria-label="I have verified my email" disabled={checking} onClick={check}
-                className={`min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 ${emailSent ? "bg-primary-800 text-white hover:bg-primary-700" : "border border-forest/20 text-forest hover:bg-forest/5"}`}>
+                className="min-h-11 min-w-0 flex-1 rounded-xl bg-primary-800 px-3 py-2 text-sm font-semibold text-white transition duration-200 hover:bg-primary-700 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50">
                 {checking ? "Checking..." : "I’ve verified"}
               </button>
+              )}
             </div>
 
             <div className="mt-5 flex items-center justify-between gap-4 border-t border-forest/10 pt-4 text-sm font-semibold text-forest/60">

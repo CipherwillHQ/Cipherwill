@@ -1,5 +1,5 @@
 // Tests verification-page actions for a pending signup and an existing account.
-// Owns automatic delivery and completion checks without a browser or Firebase.
+// Owns manual delivery and completion checks without a browser or Firebase.
 import assert from "node:assert/strict";
 import { beforeEach, mock, test } from "node:test";
 import { pathToFileURL } from "node:url";
@@ -13,8 +13,14 @@ const client = {};
 let pending = true;
 let verified = false;
 let enteredCode = "";
+let sentState = false;
+let useStateCalls = 0;
 mock.module("react", { defaultExport: React, namedExports: { ...React,
-  useState: (initial: unknown) => [initial === "" ? enteredCode : initial, () => {}],
+  useState: (initial: unknown) => {
+    useStateCalls += 1;
+    if (useStateCalls === 1) return [sentState, (value: unknown) => { sentState = value === true; }];
+    return [initial === "" ? enteredCode : initial, () => {}];
+  },
   useCallback: (callback: unknown) => callback,
   useEffect: (effect: () => void) => effect(), useRef: (value: unknown) => ({ current: value }),
 } });
@@ -30,7 +36,7 @@ mock.module("../../../contexts/AuthContext/index.tsx", { namedExports: { useAuth
 }) } });
 
 beforeEach(() => {
-  pending = true; verified = false; enteredCode = ""; send.mock.resetCalls(); verifyCode.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
+  pending = true; verified = false; enteredCode = ""; sentState = false; useStateCalls = 0; send.mock.resetCalls(); verifyCode.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
   Object.defineProperty(globalThis, "window", { configurable: true, value: { location: { search: "", href: "" } } });
   Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: {
     setItem: () => {}, getItem: () => null, removeItem: () => {},
@@ -57,10 +63,29 @@ function findCodeForm(node: any): any {
   return undefined;
 }
 
-test("sends the verification email immediately for a pending signup", async () => {
+function findSendButton(node: any): any {
+  if (!node || typeof node !== "object") return undefined;
+  if (node.type === "button" && String(node.props?.children ?? "").includes("Send Email")) return node;
+  for (const child of React.Children.toArray(node.props?.children)) {
+    const button = findSendButton(child);
+    if (button) return button;
+  }
+  return undefined;
+}
+
+test("does not send email or show the code form before Send Email is clicked", async () => {
   const { default: VerifyEmail } = await import("./page");
-  VerifyEmail();
+  const page = VerifyEmail();
   await Promise.resolve();
+  assert.equal(send.mock.callCount(), 0);
+  assert.equal(findCodeForm(page), undefined);
+  assert.equal(findCheckButton(page), undefined);
+});
+
+test("sends the verification email when Send Email is clicked", async () => {
+  const { default: VerifyEmail } = await import("./page");
+  const page = VerifyEmail();
+  await findSendButton(page).props.onClick();
   assert.equal(send.mock.callCount(), 1);
   assert.equal(send.mock.calls[0].arguments[0], client);
 });
@@ -85,6 +110,7 @@ test("automatically completes the flow when the returning Firebase identity is v
 });
 
 test("refreshes Firebase before completing signup and returning to the requested page", async () => {
+  sentState = true;
   Object.defineProperty(globalThis, "window", { configurable: true,
     value: { location: { search: "?redirect=%2Fapp%2Fnotes", href: "" } } });
   const { default: VerifyEmail } = await import("./page");
@@ -96,6 +122,7 @@ test("refreshes Firebase before completing signup and returning to the requested
 });
 
 test("does not continue when the backend still reports an unverified email", async () => {
+  sentState = true;
   Object.defineProperty(globalThis, "window", { configurable: true,
     value: { location: { search: "", href: "" } } });
   fetchUser.mock.mockImplementationOnce(async () => ({ data: { me: { email_verified: false } } }));
@@ -106,6 +133,7 @@ test("does not continue when the backend still reports an unverified email", asy
 });
 
 test("submits the pasted code and refreshes the verified account", async () => {
+  sentState = true;
   enteredCode = "012345";
   const { default: VerifyEmail } = await import("./page");
   const page = VerifyEmail();
@@ -117,6 +145,7 @@ test("submits the pasted code and refreshes the verified account", async () => {
 });
 
 test("does not complete signup when the code is rejected", async () => {
+  sentState = true;
   enteredCode = "012345";
   verifyCode.mock.mockImplementationOnce(async () => { throw new Error("Invalid code"); });
   const { default: VerifyEmail } = await import("./page");
