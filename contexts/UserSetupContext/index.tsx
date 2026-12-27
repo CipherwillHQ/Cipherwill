@@ -15,7 +15,7 @@ import getLocalCountry from "../../common/country/getLocalCountry";
 import toast from "react-hot-toast";
 import getCountryNameByCode from "../../common/country/getCountryNameByCode";
 import UPDATE_USER from "../../graphql/ops/auth/mutations/UPDATE_USER";
-import { usePostHog } from "posthog-js/react";
+import { identifyPostHog } from "@/common/analytics/postHogClient";
 import GET_PREFERENCES from "@/graphql/ops/auth/queries/GET_PREFERENCES";
 import type { 
   MeQuery, 
@@ -32,7 +32,6 @@ const UserSetupContext = createContext<any>({});
 
 export function UserSetupProvider({ children }: Props) {
   const { user } = useAuth();
-  const posthog = usePostHog();
   const [
     setupPreferences,
     { data: preferences_data, loading: loading_preferences },
@@ -59,7 +58,11 @@ export function UserSetupProvider({ children }: Props) {
         plan: user_data_me.plan,
         country: user_data_me.country,
       };
-      posthog.identify(user_data_me.id, user_analytics_data);
+      // Queued until PostHog initializes so identification is never dropped.
+      identifyPostHog(
+        user_data_me.id,
+        user_analytics_data as Record<string, unknown>,
+      );
       if (user_data_me.country === null) {
         // Initialize a missing country independently of account age.
         const country = getLocalCountry();
@@ -75,7 +78,7 @@ export function UserSetupProvider({ children }: Props) {
         });
       }
     }
-  }, [user_data, setupPreferences, posthog, setupCountry]);
+  }, [user_data, setupPreferences, setupCountry]);
 
   return (
     <UserSetupContext.Provider

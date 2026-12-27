@@ -36,7 +36,7 @@ export default function BottomRow() {
             >
               Elliptic Curve Cryptography
             </Link>
-            <span className="text-cream/40">
+            <span className="text-cream/70">
               {" "}
               (
               <Link
@@ -70,7 +70,7 @@ export default function BottomRow() {
             >
               Lattice based Encryption
             </Link>
-            <span className="text-cream/40">
+            <span className="text-cream/70">
               {" "}
               (
               <Link

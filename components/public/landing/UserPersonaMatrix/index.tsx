@@ -46,7 +46,7 @@ export default function UserPersonaMatrix() {
           
           {/* Left Column: Tab Selection Buttons (Columns 1-5) */}
           <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
-            <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-forest/30">
+            <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-forest/80">
               Select Your Situation
             </span>
             {PERSONA_PROFILES.map((p) => (
@@ -62,7 +62,7 @@ export default function UserPersonaMatrix() {
                 <div className="flex justify-between items-center w-full">
                   <span>{p.name}</span>
                   <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider ${
-                    activeTab === p.id ? "bg-cream/10 text-cream" : "bg-forest/5 text-forest/50"
+                    activeTab === p.id ? "bg-cream/10 text-cream" : "bg-forest/5 text-forest/80"
                   }`}>
                     {p.badgeLabel}
                   </span>

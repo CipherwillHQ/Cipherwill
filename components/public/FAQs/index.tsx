@@ -23,7 +23,7 @@ export default function FAQs() {
           {/* Left Column: Bold Cinematic Showcase (Direct Canvas) */}
           <div className="lg:col-span-5 flex flex-col justify-between py-2">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-sage font-bold">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-sageDeep font-bold">
                 Guaranteed Cryptography
               </span>
               <h3 className="font-playfair text-3xl sm:text-4xl lg:text-5xl font-bold text-forest leading-tight mt-6">
@@ -40,7 +40,7 @@ export default function FAQs() {
           {/* Right Column: Compact Tactile List (No box or borders) */}
           <div className="lg:col-span-7 flex flex-col gap-6 py-2">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-sage font-semibold">
+              <span className="font-mono text-xs uppercase tracking-widest text-sageDeep font-semibold">
                 Common Inquiries
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-forest mt-2">
@@ -61,10 +61,10 @@ export default function FAQs() {
                     
                     <div className="grow">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-base font-bold text-forest group-hover:text-sage transition-colors duration-200">
+                        <h3 className="text-base font-bold text-forest group-hover:text-sage transition-colors duration-200">
                           {question.title}
-                        </h4>
-                        <span className="text-[11px] text-forest/40 group-hover:text-sage transition-all duration-200 shrink-0 ml-4 flex items-center gap-1">
+                        </h3>
+                        <span className="text-[11px] text-forest/80 group-hover:text-sageDeep transition-all duration-200 shrink-0 ml-4 flex items-center gap-1">
                           Details <FiArrowRight className="w-3 h-3" />
                         </span>
                       </div>
@@ -87,7 +87,7 @@ export default function FAQs() {
           <Link
             href="/i/frequently-asked-questions"
             prefetch={false}
-            className="text-sm sm:text-base font-semibold text-sage hover:text-forest underline transition-colors duration-200 inline-flex items-center gap-1"
+            className="text-sm sm:text-base font-semibold text-sageDeep hover:text-forest underline transition-colors duration-200 inline-flex items-center gap-1"
           >
             Show all frequently asked questions →
           </Link>

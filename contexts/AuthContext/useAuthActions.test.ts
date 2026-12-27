@@ -46,8 +46,11 @@ mock.module(pathToFileURL(require.resolve("firebase/auth")), { namedExports: {
 } });
 mock.module("./firebase.ts", { namedExports: { authApp: { signOut, currentUser: providerUser } } });
 mock.module("./errors.ts", { namedExports: { handle_firebase_error: handleError } });
-mock.module(pathToFileURL(require.resolve("posthog-js/react")), { namedExports: {
-  usePostHog: () => ({ capture, reset: mock.fn() }),
+mock.module(pathToFileURL(require.resolve("../../common/analytics/postHogClient.ts")), { namedExports: {
+  capturePostHog: capture,
+  identifyPostHog: mock.fn(),
+  initPostHog: mock.fn(),
+  resetPostHog: mock.fn(),
 } });
 mock.module("../../common/debug/logger.ts", { defaultExport: { error: mock.fn() } });
 

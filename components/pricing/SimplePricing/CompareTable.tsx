@@ -75,7 +75,7 @@ export default function CompareTable() {
         <h3 className="font-playfair text-xl sm:text-2xl font-bold text-forest mb-2">
           Compare Features In Detail
         </h3>
-        <p className="text-xs sm:text-sm font-gilroy font-semibold text-forest/50">
+        <p className="text-xs sm:text-sm font-gilroy font-semibold text-forest/80">
           Hover rows or click info icons to see feature explanations.
         </p>
       </div>

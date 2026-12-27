@@ -1,22 +1,29 @@
 // This file configures the initialization of PostHog on the client.
-// The added config here will be used whenever a user loads a page in their browser.
+// It owns eager startup on /app and /executor and deferred startup elsewhere.
+// It does not capture events before PostHog initializes; queued callers
+// in common/analytics/postHogClient.ts retain those until init completes.
 // https://posthog.com/docs/integrations/js-integration
 
-import posthog from "posthog-js";
+import { isEagerAnalyticsRoute } from "./common/analytics/eagerAnalyticsRoute";
+import { initPostHog } from "./common/analytics/postHogClient";
+import { scheduleAfterInteractionOrDelay } from "./common/analytics/scheduleAfterInteractionOrDelay";
 
-// Initialize PostHog
-posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
-  api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-  ui_host: "https://us.posthog.com",
-  defaults: "2025-05-24",
-  person_profiles: "identified_only",
-  session_recording: {
-    maskAllInputs: true,
-    maskTextSelector: "*",
-    blockSelector: ".cw-private-guidance",
-  },
-  mask_all_element_attributes: true,
-  mask_all_text: true,
-  capture_exceptions: true, // Enables capturing exceptions using Error Tracking
-  debug: process.env.NODE_ENV === "development",
-});
+const FALLBACK_DELAY_MS = 5000;
+
+function startPostHog() {
+  void initPostHog().catch(() => undefined);
+}
+
+if (typeof window !== "undefined") {
+  if (isEagerAnalyticsRoute(window.location.pathname)) {
+    startPostHog();
+  } else if (document.readyState === "complete") {
+    scheduleAfterInteractionOrDelay(startPostHog, FALLBACK_DELAY_MS);
+  } else {
+    window.addEventListener(
+      "load",
+      () => scheduleAfterInteractionOrDelay(startPostHog, FALLBACK_DELAY_MS),
+      { once: true },
+    );
+  }
+}

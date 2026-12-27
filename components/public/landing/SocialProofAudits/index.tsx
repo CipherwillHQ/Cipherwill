@@ -40,7 +40,7 @@ export default function SocialProofAudits() {
 
         {/* Cryptographic Guarantees Grid */}
         <div className="space-y-4">
-          <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-cream/30 block text-center">
+          <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-cream/70 block text-center">
             Cryptographic Guarantees
           </span>
 
@@ -50,9 +50,9 @@ export default function SocialProofAudits() {
                 <TbShieldLock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-gilroy font-bold text-sm text-cream leading-tight">
+                <h3 className="font-gilroy font-bold text-sm text-cream leading-tight">
                   Client-Side Sealing
-                </h4>
+                </h3>
                 <p className="font-gilroy font-medium text-xs text-cream/60 mt-1 leading-relaxed">
                   All sensitive assets are locked using AES-256-GCM right in your browser or device before uploading. Your device holds the master key - never our servers.
                 </p>
@@ -64,9 +64,9 @@ export default function SocialProofAudits() {
                 <TbCertificate className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-gilroy font-bold text-sm text-cream leading-tight">
+                <h3 className="font-gilroy font-bold text-sm text-cream leading-tight">
                   Open Source Transparency
-                </h4>
+                </h3>
                 <p className="font-gilroy font-medium text-xs text-cream/60 mt-1 leading-relaxed">
                   Our core cryptographic protocols, client-side encryption libraries, and failsafe specifications are inspectable, open, and community-audited.
                 </p>
@@ -78,9 +78,9 @@ export default function SocialProofAudits() {
                 <TbCertificate className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-gilroy font-bold text-sm text-cream leading-tight">
+                <h3 className="font-gilroy font-bold text-sm text-cream leading-tight">
                   Peer-Reviewed Primitives
-                </h4>
+                </h3>
                 <p className="font-gilroy font-medium text-xs text-cream/70 mt-1 leading-relaxed">
                   We utilize only peer-reviewed, industry-standard cryptographic primitives. Our schemas are completely inspectable and open to the community.
                 </p>
@@ -93,7 +93,7 @@ export default function SocialProofAudits() {
         <div className="w-full h-px bg-cream/10 my-16" />
 
         <div className="flex flex-col items-center text-center mb-10">
-          <span className="font-gilroy font-bold text-[9px] sm:text-[10px] uppercase tracking-widest text-cream/40 block mb-3">
+          <span className="font-gilroy font-bold text-[9px] sm:text-[10px] uppercase tracking-widest text-cream/70 block mb-3">
             Featured In Leading Publications
           </span>
           <p className="font-gilroy font-medium text-xs sm:text-sm text-cream/60 max-w-lg">

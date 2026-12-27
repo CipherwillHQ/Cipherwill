@@ -45,20 +45,20 @@ export default function Pricing() {
           {/* Card 1: Lifetime Free */}
           <div className="p-6 rounded-2xl border border-forest/10 bg-white flex flex-col justify-between h-full shadow-level-1">
             <div>
-              <span className="font-mono text-[9px] uppercase tracking-wider text-forest/40 font-bold">
+              <span className="font-mono text-[9px] uppercase tracking-wider text-forest/80 font-bold">
                 Level 01
               </span>
               <h3 className="font-playfair text-xl font-bold text-forest mt-1">
                 Lifetime Free
               </h3>
-              <p className="text-xs font-gilroy font-semibold text-sage mt-1">
+              <p className="text-xs font-gilroy font-semibold text-sageDeep mt-1">
                 $0 / Free Forever
               </p>
               <p className="font-gilroy font-medium text-xs sm:text-sm text-forest/70 mt-3 leading-relaxed">
                 Establish basic protection for passwords, accounts, and core instructions with our E2E encrypted email-only dead man's switch.
               </p>
             </div>
-            <div className="mt-4 flex items-center gap-1.5 text-xs font-gilroy font-bold text-forest/50">
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-gilroy font-bold text-forest/80">
               <TbCheck className="text-sage w-4 h-4 shrink-0" />
               <span>Up to 5 Beneficiaries Included</span>
             </div>
@@ -85,7 +85,7 @@ export default function Pricing() {
                 Uncompromising security with Web3 crypto seed phrases storage, 1GB document files, and failsafe Calls/SMS/WhatsApp check-in schedules.
               </p>
             </div>
-            <div className="mt-4 flex items-center gap-1.5 text-xs font-gilroy font-bold text-forest/50">
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-gilroy font-bold text-forest/80">
               <TbCheck className="text-primary w-4 h-4 shrink-0" />
               <span>Unlimited Beneficiaries & Priority Handoffs</span>
             </div>

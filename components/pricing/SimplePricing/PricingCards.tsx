@@ -11,11 +11,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { TbCheck, TbDiscount } from "react-icons/tb";
 
-interface PricingCardsProps {
-  isPremiumRecommended: boolean;
-}
-
-export default function PricingCards({ isPremiumRecommended }: PricingCardsProps) {
+export default function PricingCards() {
   const freeFeatures = [
     "Secure up to 5 Beneficiaries",
     "Notes, Passwords & Traditional Assets",
@@ -42,50 +38,46 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
         <motion.div
           id="free-card"
           animate={{
-            borderColor: !isPremiumRecommended ? "rgba(122, 160, 137, 0.4)" : "rgba(42, 54, 59, 0.08)",
-            scale: !isPremiumRecommended ? 1.01 : 1,
+            borderColor: "rgba(122, 160, 137, 0.4)",
+            scale: 1.01,
           }}
           transition={{ duration: 0.3 }}
-          className={`relative flex flex-col justify-between p-6 sm:p-8 bg-white border rounded-2xl ${
-            !isPremiumRecommended ? "shadow-level-1" : ""
-          }`}
+          className="relative flex flex-col justify-between p-6 sm:p-8 bg-white border rounded-2xl shadow-level-1"
         >
           {/* Recommends badge */}
-          {!isPremiumRecommended && (
-            <span className="absolute top-4 right-4 bg-sage/10 text-sage font-mono text-[10px] uppercase font-bold px-3 py-1 rounded-full">
-              Your Recommended Match
-            </span>
-          )}
+          <span className="absolute top-4 right-4 bg-sage/10 text-sageDeep font-mono text-[10px] uppercase font-bold px-3 py-1 rounded-full">
+            Your Recommended Match
+          </span>
 
           <div>
             <div className="mb-4">
-              <span className="font-mono text-xs uppercase tracking-wider text-forest/50 font-bold">
+              <span className="font-mono text-xs uppercase tracking-wider text-forest/80 font-bold">
                 Level 01
               </span>
-              <h4 className="font-playfair text-2xl font-bold text-forest mt-1">
+              <h2 className="font-playfair text-2xl font-bold text-forest mt-1">
                 Lifetime Free
-              </h4>
-              <p className="text-xs font-gilroy font-semibold text-forest/50 mt-1">
+              </h2>
+              <p className="text-xs font-gilroy font-semibold text-forest/80 mt-1">
                 Essential digital legacy planning
               </p>
             </div>
 
             <div className="my-6">
-              <span className="inline-block bg-sage/10 text-sage px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
+              <span className="inline-block bg-sage/10 text-sageDeep px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
                 Lifetime Access (No Subscription)
               </span>
               <div className="flex items-baseline">
                 <span className="font-gilroy text-5xl font-extrabold text-forest">
                   $0
                 </span>
-                <span className="text-xl font-bold text-sage ml-1.5">
+                <span className="text-xl font-bold text-sageDeep ml-1.5">
                   / Lifetime
                 </span>
               </div>
-              <span className="text-xs font-mono font-extrabold text-sage block mt-2 uppercase tracking-wide">
+              <span className="text-xs font-mono font-extrabold text-sageDeep block mt-2 uppercase tracking-wide">
                 100% Free Forever - No Credit Card
               </span>
-              <span className="text-[11px] font-gilroy font-semibold text-forest/50 block mt-1">
+              <span className="text-[11px] font-gilroy font-semibold text-forest/80 block mt-1">
                 Access your secure vault at any time. Completely risk-free.
               </span>
             </div>
@@ -95,7 +87,7 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
             </p>
 
             <div className="border-t border-forest/10 pt-6">
-              <span className="text-xs uppercase font-mono tracking-widest text-forest/40 font-bold block mb-4">
+              <span className="text-xs uppercase font-mono tracking-widest text-forest/80 font-bold block mb-4">
                 What's Included:
               </span>
               <ul className="space-y-3">
@@ -125,18 +117,16 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
         <motion.div
           id="infinite-card"
           animate={{
-            borderColor: isPremiumRecommended ? "rgba(0, 62, 203, 0.4)" : "rgba(42, 54, 59, 0.08)",
-            scale: isPremiumRecommended ? 1.01 : 1,
+            borderColor: "rgba(42, 54, 59, 0.08)",
+            scale: 1,
           }}
           transition={{ duration: 0.3 }}
-          className={`relative flex flex-col justify-between p-6 sm:p-8 bg-white border rounded-2xl ${
-            isPremiumRecommended ? "shadow-level-2 border-primary/20" : "shadow-level-1"
-          }`}
+          className="relative flex flex-col justify-between p-6 sm:p-8 bg-white border rounded-2xl shadow-level-1"
         >
           {/* Badge accent */}
           <span className="absolute top-4 right-4 bg-[#003ecb]/10 text-[#003ecb] font-mono text-[10px] uppercase font-bold px-3 py-1 rounded-full flex items-center gap-1">
             <TbDiscount size={12} />
-            {isPremiumRecommended ? "Recommended Match" : "Best Value"}
+            Best Value
           </span>
 
           <div>
@@ -144,10 +134,10 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
               <span className="font-mono text-xs uppercase tracking-wider text-[#003ecb] font-bold">
                 Level 02
               </span>
-              <h4 className="font-playfair text-2xl font-bold text-forest mt-1">
+              <h2 className="font-playfair text-2xl font-bold text-forest mt-1">
                 Premium
-              </h4>
-              <p className="text-xs font-gilroy font-semibold text-forest/50 mt-1">
+              </h2>
+              <p className="text-xs font-gilroy font-semibold text-forest/80 mt-1">
                 Uncompromising cryptographic estate security
               </p>
             </div>
@@ -157,7 +147,7 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
                 Annual Membership (Billed Annually)
               </span>
               <div className="flex items-baseline">
-                <span className="font-mono text-xl text-forest/40 line-through mr-2 font-semibold">
+                <span className="font-mono text-xl text-forest/80 line-through mr-2 font-semibold">
                   $60
                 </span>
                 <span className="font-gilroy text-5xl font-extrabold text-forest">
@@ -167,10 +157,10 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
                   / Year
                 </span>
               </div>
-              <span className="text-xs font-mono font-extrabold text-sage block mt-2 uppercase tracking-wide">
+              <span className="text-xs font-mono font-extrabold text-sageDeep block mt-2 uppercase tracking-wide">
                 Saving 30% - Equivalent to just $3.33/Month
               </span>
-              <span className="text-[11px] font-gilroy font-semibold text-forest/50 block mt-1">
+              <span className="text-[11px] font-gilroy font-semibold text-forest/80 block mt-1">
                 Billed once annually at $40. Cancel or downgrade anytime.
               </span>
             </div>
@@ -180,7 +170,7 @@ export default function PricingCards({ isPremiumRecommended }: PricingCardsProps
             </p>
 
             <div className="border-t border-forest/10 pt-6">
-              <span className="text-xs uppercase font-mono tracking-widest text-forest/40 font-bold block mb-4">
+              <span className="text-xs uppercase font-mono tracking-widest text-forest/80 font-bold block mb-4">
                 Full Platform Capabilities:
               </span>
               <ul className="space-y-3">

@@ -33,7 +33,7 @@ export default function HeartbeatSimulator() {
             Verification Protocol Simulator
           </h4>
           <span className={`px-2 py-0.5 rounded-full font-gilroy font-semibold text-[10px] uppercase tracking-wider ${
-            active ? "bg-sage/10 text-sage" : "bg-warning/10 text-warning"
+            active ? "bg-sage/10 text-sageDeep" : "bg-warning/10 text-warningDeep"
           }`}>
             {active ? "Operational" : "Grace Period"}
           </span>
@@ -52,7 +52,7 @@ export default function HeartbeatSimulator() {
                 <TbHeartbeat className="w-10 h-10" />
               </motion.div>
               <p className="font-gilroy font-bold text-sm text-forest">Activity Status: Active & Secure</p>
-              <p className="font-gilroy font-medium text-xs text-forest/50">Heartbeat maintained via login. Decryption locked.</p>
+              <p className="font-gilroy font-medium text-xs text-forest/80">Heartbeat maintained via login. Decryption locked.</p>
             </div>
           ) : (
             /* Unresponsive Timeline Countdown */
@@ -76,7 +76,7 @@ export default function HeartbeatSimulator() {
                   className="h-full bg-error"
                 />
               </div>
-              <p className="font-gilroy font-semibold text-xs text-error/80 max-w-xs mt-1">
+              <p className="font-gilroy font-semibold text-xs text-error max-w-xs mt-1">
                 ⚠️ Sending encrypted prompts across 3 private backup channels. False alarms trigger immediate reset.
               </p>
             </div>

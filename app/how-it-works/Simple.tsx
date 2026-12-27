@@ -145,7 +145,7 @@ export default function Simple() {
               behavior: "smooth",
             });
           }}
-          className="flex items-center gap-2 mx-auto mt-16 text-sm font-semibold text-forest/50 dark:text-cream/50 hover:text-forest dark:hover:text-cream transition-colors duration-300 group hover:cursor-pointer"
+          className="flex items-center gap-2 mx-auto mt-16 text-sm font-semibold text-forest/80 dark:text-cream/80 hover:text-forest dark:hover:text-cream transition-colors duration-300 group hover:cursor-pointer"
         >
           <span className="tracking-wider uppercase text-xs font-gilroy font-bold">Scroll to explore details</span>
           <TbChevronDown className="animate-bounce text-base group-hover:translate-y-0.5 transition-transform duration-300" />

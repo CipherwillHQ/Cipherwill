@@ -116,11 +116,11 @@ export default function ShardingVisualizer() {
                   {/* Center: Details */}
                   <div className="grow min-w-0 text-left">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[8px] uppercase tracking-wider text-cream/40 font-bold">
+                      <span className="font-mono text-[8px] uppercase tracking-wider text-cream/70 font-bold">
                         {layer.num}
                       </span>
                       <span className={`font-mono text-[8px] uppercase tracking-widest font-bold px-1.5 py-0.5 rounded transition-colors ${
-                        isUnlocked ? "bg-sage/10 text-sage" : "bg-cream/5 text-cream/60"
+                        isUnlocked ? "bg-sage/10 text-sage" : "bg-cream/5 text-cream/70"
                       }`}>
                         {layer.spec}
                       </span>
@@ -147,7 +147,7 @@ export default function ShardingVisualizer() {
           className={`flex-1 py-2.5 rounded-xl text-xs font-gilroy font-bold tracking-wider uppercase transition-all cursor-pointer ${
             !isUnlocked 
               ? "bg-primary text-white shadow-level-1" 
-              : "bg-cream/5 text-cream/60 hover:bg-cream/10"
+              : "bg-cream/5 text-cream/70 hover:bg-cream/10"
           }`}
         >
           Locked (Cascade Intact)
@@ -157,7 +157,7 @@ export default function ShardingVisualizer() {
           className={`flex-1 py-2.5 rounded-xl text-xs font-gilroy font-bold tracking-wider uppercase transition-all cursor-pointer ${
             isUnlocked 
               ? "bg-sage text-white shadow-level-1" 
-              : "bg-cream/5 text-cream/60 hover:bg-cream/10"
+              : "bg-cream/5 text-cream/70 hover:bg-cream/10"
           }`}
         >
           Unlocked (Cascade Cleared)

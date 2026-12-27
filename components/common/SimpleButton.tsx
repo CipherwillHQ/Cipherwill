@@ -10,6 +10,7 @@ export default function SimpleButton({
   onClick,
   children,
   href = null,
+  prefetch,
   variant = "primary",
 }: {
   className?: string;
@@ -18,6 +19,7 @@ export default function SimpleButton({
   onClick?: (event) => void;
   children: React.ReactNode;
   href?: string | null;
+  prefetch?: boolean;
   variant?: ButtonVariant;
 }) {
   // Define styles for different button variants
@@ -57,7 +59,7 @@ export default function SimpleButton({
       );
     }
     return (
-      <Link href={href} className={link_className}>
+      <Link href={href} prefetch={prefetch} className={link_className}>
         {button}
       </Link>
     );

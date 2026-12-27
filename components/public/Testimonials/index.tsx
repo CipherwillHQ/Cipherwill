@@ -16,7 +16,7 @@ export default function Testimonials() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center mb-14">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-sage font-bold">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-sageDeep font-bold">
             User Reviews
           </span>
 
@@ -30,6 +30,7 @@ export default function Testimonials() {
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full bg-white border border-forest/10">
             <div
               className="flex items-center gap-1 text-sage"
+              role="img"
               aria-label={`${AGGREGATE_RATING.ratingValue} out of ${AGGREGATE_RATING.bestRating} stars`}
             >
               {Array.from({ length: 5 }).map((_, idx) => (

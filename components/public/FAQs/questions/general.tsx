@@ -115,6 +115,7 @@ const questions = [
         <br />
         <Link
           href={`/app/segments`}
+          prefetch={false}
           className="text-blue-500 hover:underline font-semibold"
         >
           Explore all data segments here

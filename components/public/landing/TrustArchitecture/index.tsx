@@ -44,21 +44,21 @@ export default function TrustArchitecture() {
               <div className="flex gap-4">
                 <div className="p-2 h-10 w-10 rounded-xl bg-sage/10 text-sage shrink-0 flex items-center justify-center"><TbShieldLock className="w-6 h-6" /></div>
                 <div>
-                  <h4 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide">E2E Client-Side Sealing</h4>
+                  <h3 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide">E2E Client-Side Sealing</h3>
                   <p className="font-gilroy font-medium text-xs text-cream/60 mt-1">Passwords and records are locked using AES-256-GCM right in your browser before upload. Your device holds the master key — never our servers.</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <div className="p-2 h-10 w-10 rounded-xl bg-sage/10 text-sage shrink-0 flex items-center justify-center"><TbHeartHandshake className="w-6 h-6" /></div>
                 <div>
-                  <h4 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide">Asymmetric Key Exchange</h4>
+                  <h3 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide">Asymmetric Key Exchange</h3>
                   <p className="font-gilroy font-medium text-xs text-cream/60 mt-1">Uses elliptic curve Diffie-Hellman keys to lock the payload specifically for your beneficiary, ensuring only they hold the private keys capable of decryption.</p>
                 </div>
               </div>
               <div className="flex gap-4">
                 <div className="p-2 h-10 w-10 rounded-xl bg-sage/10 text-sage shrink-0 flex items-center justify-center"><TbActivity className="w-6 h-6" /></div>
                 <div>
-                  <h4 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide font-gilroy">Cascade Encryption Layers</h4>
+                  <h3 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide font-gilroy">Cascade Encryption Layers</h3>
                   <p className="font-gilroy font-medium text-xs text-cream/60 mt-1">Secures records under multiple sequential cryptographic barriers. To read a single file, every consecutive mathematical seal must be intact and cleared.</p>
                 </div>
               </div>

@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import React from "react";
 
 const effects: Array<() => void> = [];
-const posthog = { identify: mock.fn(), capture: mock.fn() };
+const posthog = { identify: mock.fn(), capture: mock.fn(), init: mock.fn() };
 const googleConversion = mock.fn();
 const setupCountry = mock.fn(async () => ({}));
 const profile = { id: "user_existing", country: null, created_at: "1700000000000" };
@@ -30,7 +30,7 @@ mock.module("@apollo/client/react", { namedExports: {
   useLazyQuery: () => [mock.fn(), { loading: false }],
   useMutation: () => [setupCountry],
 } });
-mock.module(pathToFileURL(require.resolve("posthog-js/react")), { namedExports: { usePostHog: () => posthog } });
+mock.module(pathToFileURL(require.resolve("posthog-js")), { defaultExport: posthog });
 mock.module(pathToFileURL(require.resolve("react-hot-toast")), { defaultExport: { success: mock.fn() } });
 mock.module("../../common/debug/logger.ts", { defaultExport: { error: mock.fn() } });
 mock.module("../../common/country/getLocalCountry.ts", { defaultExport: () => "IN" });
@@ -46,7 +46,10 @@ test("repeated setup with an empty country never records a new signup", async ()
     effect();
     effect();
   }
-  await Promise.resolve();
+  for (let i = 0; i < 20; i++) {
+    await Promise.resolve();
+  }
+  await new Promise((resolve) => setTimeout(resolve, 0));
   assert.equal(setupCountry.mock.callCount(), 2);
   assert.equal(posthog.identify.mock.callCount(), 2);
   assert.equal(posthog.capture.mock.callCount(), 0);

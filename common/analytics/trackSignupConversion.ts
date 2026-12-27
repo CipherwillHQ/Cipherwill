@@ -2,17 +2,16 @@
 // Owns the new-user check and isolates analytics failures from authentication.
 // Does not identify users, initialize profiles, or change navigation.
 import { getAdditionalUserInfo, type UserCredential } from "firebase/auth";
-import type { PostHog } from "posthog-js";
+import { capturePostHog } from "./postHogClient";
 import logger from "../debug/logger";
 
 export default async function trackSignupConversion(
   credential: UserCredential,
-  posthog: Pick<PostHog, "capture">
 ) {
   if (!getAdditionalUserInfo(credential)?.isNewUser) return;
 
   try {
-    posthog.capture("signup");
+    capturePostHog("signup");
   } catch (error) {
     logger.error("Unable to record signup in PostHog", error);
   }

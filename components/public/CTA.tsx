@@ -194,7 +194,7 @@ export default function CTA({
 
           {/* Action Area with capsule button */}
           <div className="flex flex-col items-center gap-4 relative z-10 mt-4">
-            <Link href={buttonLink}>
+            <Link href={buttonLink} prefetch={false}>
               <div className="bg-[#12201b] hover:bg-[#1b2f28] active:scale-[0.98] text-white font-semibold shadow-sm hover:shadow-level-2 transition-all duration-200 px-8 py-4 rounded-full text-xs uppercase tracking-wider cursor-pointer text-center flex items-center justify-center gap-2">
                 <span>{buttonText}</span>
                 <FiArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -154,6 +154,7 @@ export default function FAQRightPanel({
                 <div className="shrink-0 w-full md:w-auto">
                   <SimpleButton
                     href="/app"
+                    prefetch={false}
                     className="w-full md:w-auto font-semibold px-6 py-3 rounded-xl text-sm tracking-wide"
                   >
                     Get Started Free &rarr;

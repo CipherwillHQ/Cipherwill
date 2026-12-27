@@ -285,6 +285,7 @@ export default function FAQMobileView({
                       </div>
                       <SimpleButton
                         href="/app"
+                        prefetch={false}
                         className="w-full font-semibold py-2.5 rounded-xl text-xs sm:text-sm tracking-wide"
                       >
                         Get Started Free &rarr;

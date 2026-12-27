@@ -55,6 +55,7 @@ export default async function Blog({ searchParams }: BlogListingPageProps) {
   return (
     <div>
       <Header />
+      <main>
       <div className="flex flex-col items-center py-5 px-2 mt-36 mb-14">
       <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center">
           Digital Legacy Blog by Cipherwill
@@ -91,7 +92,7 @@ export default async function Blog({ searchParams }: BlogListingPageProps) {
                   className="aspect-video p-2 sm:p-0 max-h-62.5 w-full object-cover rounded-t-lg"
                   src={banner_url.href}
                   alt={title}
-                  unoptimized
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <div className="p-2">
                   <h2 className="text-xl font-semibold line-clamp-2">
@@ -122,6 +123,7 @@ export default async function Blog({ searchParams }: BlogListingPageProps) {
           </Link>
         </div>
       )}
+      </main>
       <CTA />
       <Footer />
     </div>

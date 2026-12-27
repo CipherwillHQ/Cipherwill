@@ -50,7 +50,7 @@ export default function AssetCard({ category }: AssetCardProps) {
 
       {/* Interactive Cryptographic Shard overlay */}
       <div className="mt-5 pt-4 border-t border-cream/5 flex flex-col space-y-1">
-        <span className="font-gilroy font-bold text-[9px] uppercase tracking-wider text-cream/30">
+        <span className="font-gilroy font-bold text-[9px] uppercase tracking-wider text-cream/70">
           {hovered ? "Decrypted Memory Buffer" : "Cryptographic Envelope Hash"}
         </span>
         <code className="font-mono text-[10px] truncate leading-none transition-colors text-sage/60 select-all">

@@ -11,15 +11,13 @@ import { FULL_HOSTNAME } from "@/common/constant";
 import CTA from "@/components/public/CTA";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import dynamic from "next/dynamic";
-import parse from "html-react-parser";
 import BlogAd from "./BlogAd";
+import CoverImage from "./CoverImage";
+import parseArticleContent from "./parseArticleContent";
 import getPost from "./getPost";
 import TableOfContents from "./TableOfContents";
 import { getSupabaseServerClient } from "@/common/supabase/server";
 import ArticleStructuredData from "@/components/public/ArticleStructuredData";
-
-const CoverImage = dynamic(() => import("./CoverImage"));
 
 export const revalidate = 900;
 
@@ -78,6 +76,10 @@ export default async function BlogPost({ params }) {
     notFound();
   }
 
+  const { content: parsedContent, tocItems } = parseArticleContent(
+    htmlContent || "",
+  );
+
   const url = `https://www.cipherwill.com/blog/${slug}`;
   return (
     <div>
@@ -88,6 +90,7 @@ export default async function BlogPost({ params }) {
         dateModified={last_edited_time && Number.isFinite(new Date(last_edited_time).getTime()) ? new Date(last_edited_time).toISOString() : undefined}
       />
       <Header />
+      <main>
       <div className="py-20">
         <div className="text-center max-w-4xl mx-auto p-2 my-8">
           <h1
@@ -109,12 +112,12 @@ export default async function BlogPost({ params }) {
         />
         <div className="flex justify-center max-w-7xl mx-auto">
           <div className="max-w-4xl w-full p-4 xl:p-0 xl:pr-4  text-lg" suppressHydrationWarning>
-            <TableOfContents />
+            <TableOfContents items={tocItems} />
             <div
               className="blog-content"
               suppressHydrationWarning
             >
-              {parse(htmlContent || "")}
+              {parsedContent}
             </div>
           </div>
           <div className="hidden xl:flex flex-col items-center w-87.5 my-10 ml-2">
@@ -127,6 +130,7 @@ export default async function BlogPost({ params }) {
           <BlogAd />
         </div>
       </div>
+      </main>
       <CTA />
       <Footer />
     </div>

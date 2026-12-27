@@ -46,9 +46,9 @@ export default function HeroCard({
   const targetRotation = isMobile ? baseRotation : 0;
 
   // Opacity setup:
-  // Non-hovered cards have 0.4 opacity. When a card is hovered, non-hovered ones drop to 0.1.
-  const defaultOpacity = anyCardHovered && !isMobile ? 0.1 : 0.4;
-  const hoverOpacity = isMobile ? 0.4 : 1;
+  // Non-hovered cards stay readable; when a card is hovered, others dim for focus.
+  const defaultOpacity = anyCardHovered && !isMobile ? 0.1 : isMobile ? 0.8 : 0.6;
+  const hoverOpacity = isMobile ? 0.8 : 1;
 
   // Float distance scale for responsive ambient floating:
   const floatDist = isMobile ? 2.5 : 8;
@@ -109,7 +109,7 @@ export default function HeroCard({
       >
         {/* Card Header */}
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold tracking-widest uppercase text-forest/40 dark:text-cream/40 font-gilroy">
+          <span className="text-[10px] font-bold tracking-widest uppercase text-forest/90 dark:text-cream/90 font-gilroy">
             {card.category}
           </span>
           <div className="p-1.5 rounded-lg bg-cream dark:bg-darkAccent text-primary-600 dark:text-primary-400">
@@ -119,10 +119,10 @@ export default function HeroCard({
 
         {/* Card Body */}
         <div className="mt-2 flex-1 flex flex-col justify-end">
-          <h3 className="font-semibold text-[13px] text-forest dark:text-cream leading-snug font-gilroy">
+          <h2 className="font-semibold text-[13px] text-forest dark:text-cream leading-snug font-gilroy">
             {card.title}
-          </h3>
-          <p className="text-[11px] text-forest/60 dark:text-cream/60 mt-1 font-gilroy line-clamp-2">
+          </h2>
+          <p className="text-[11px] text-forest/90 dark:text-cream/90 mt-1 font-gilroy line-clamp-2">
             {card.subtitle}
           </p>
         </div>

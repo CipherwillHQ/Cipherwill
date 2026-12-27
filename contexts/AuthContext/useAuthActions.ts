@@ -17,7 +17,10 @@ import {
   getIdToken,
   type UserCredential,
 } from "firebase/auth";
-import { usePostHog } from "posthog-js/react";
+import {
+  capturePostHog,
+  resetPostHog,
+} from "@/common/analytics/postHogClient";
 import trackSignupConversion from "@/common/analytics/trackSignupConversion";
 import { authApp } from "./firebase";
 import { handle_firebase_error } from "./errors";
@@ -131,25 +134,23 @@ export function useAuthActions({
 }: {
   setIsGoogleLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
-  const posthog = usePostHog();
-
   const signupConversion = useCallback(
-    (credential: UserCredential) => trackSignupConversion(credential, posthog),
-    [posthog]
+    (credential: UserCredential) => trackSignupConversion(credential),
+    []
   );
 
   const loginConversion = useCallback(
     async (method: string) => {
-      posthog.capture("login", {
+      capturePostHog("login", {
         method,
       });
     },
-    [posthog]
+    []
   );
 
   const onLogout = useCallback(() => {
-    posthog.reset();
-  }, [posthog]);
+    resetPostHog();
+  }, []);
 
   return useMemo(
     () =>

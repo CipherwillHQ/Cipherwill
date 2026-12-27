@@ -52,10 +52,10 @@ export default function HowItWorks() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h4 className="font-gilroy font-bold text-sm text-forest uppercase tracking-wide">
+                      <h3 className="font-gilroy font-bold text-sm text-forest uppercase tracking-wide">
                         {step.title}
-                      </h4>
-                      <span className="font-gilroy font-semibold text-[9px] uppercase tracking-wider text-sage bg-sage/10 px-2 py-0.5 rounded-full">
+                      </h3>
+                      <span className="font-gilroy font-semibold text-[9px] uppercase tracking-wider text-sageDeep bg-sage/10 px-2 py-0.5 rounded-full">
                         {step.duration}
                       </span>
                     </div>
@@ -70,7 +70,7 @@ export default function HowItWorks() {
             <div className="pt-2">
               <Link 
                 href="/i/how-execution-timeline-works" 
-                className="inline-flex items-center gap-1.5 font-gilroy font-bold text-xs uppercase tracking-widest text-sage hover:text-forest transition-colors"
+                className="inline-flex items-center gap-1.5 font-gilroy font-bold text-xs uppercase tracking-widest text-sageDeep hover:text-forest transition-colors"
               >
                 <span>View Detailed Execution Timeline →</span>
               </Link>

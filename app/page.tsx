@@ -44,6 +44,7 @@ export default function Home() {
       <SmoothPageScroll />
       {/* Header solves: How do I easily navigate this platform or log into my existing secure storage */}
       <Header />
+      <main>
       {/* Hero Section solves: What exactly is Cipherwill and why should I care within the next 5 seconds */}
       <Hero />
       {/* Trust strip small solves: Can I see instant validation that this platform is secure before I keep reading */}
@@ -72,6 +73,7 @@ export default function Home() {
       <FAQs />
       {/* Final Call to Action solves: How much time money and effort is it going to take me to secure my first asset right now */}
       <CTA />
+      </main>
       {/* Footer solves: Where can I find your open source repository company data and legal privacy terms */}
       <Footer />
     </div>

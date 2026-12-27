@@ -13,7 +13,7 @@ export default function TrustStrip() {
     <div className="w-full bg-cream py-10 border-b border-forest/10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Trust Heading */}
-        <h2 className="text-center font-gilroy font-bold text-xs uppercase tracking-widest text-forest/50 mb-8">
+        <h2 className="text-center font-gilroy font-bold text-xs uppercase tracking-widest text-forest/80 mb-8">
           Trusted by individuals worldwide
         </h2>
 

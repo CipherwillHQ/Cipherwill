@@ -21,13 +21,14 @@ export default function ReviewCard({ review, className = "" }: ReviewCardProps) 
         <div className="flex items-center justify-between gap-3">
           <div
             className="flex items-center gap-1 text-sage"
+            role="img"
             aria-label={`${review.rating} out of 5 stars`}
           >
             {Array.from({ length: review.rating }).map((_, starIdx) => (
               <BsStarFill key={starIdx} className="w-3.5 h-3.5" />
             ))}
           </div>
-          <span className="font-gilroy font-bold text-xs text-forest/60">
+          <span className="font-gilroy font-bold text-xs text-forest/80">
             {review.rating}/5
           </span>
         </div>
@@ -49,7 +50,7 @@ export default function ReviewCard({ review, className = "" }: ReviewCardProps) 
           <p className="font-gilroy font-bold text-xs sm:text-sm text-forest leading-tight">
             {review.author}
           </p>
-          <p className="font-gilroy font-medium text-[11px] text-forest/60 mt-0.5">
+          <p className="font-gilroy font-medium text-[11px] text-forest/80 mt-0.5">
             {review.role}, {review.location}
           </p>
         </div>

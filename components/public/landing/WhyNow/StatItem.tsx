@@ -27,9 +27,9 @@ export default function StatItem({ number, label, sublabel, delay }: StatItemPro
       <span className="font-gilroy font-black text-3xl sm:text-4xl text-clay block tracking-tight">
         {number}
       </span>
-      <h4 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide mt-2">
+      <h3 className="font-gilroy font-bold text-sm text-cream uppercase tracking-wide mt-2">
         {label}
-      </h4>
+      </h3>
       <p className="font-gilroy font-medium text-xs sm:text-sm text-cream/60 mt-1 leading-relaxed">
         {sublabel}
       </p>

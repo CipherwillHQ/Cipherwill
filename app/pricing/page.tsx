@@ -42,7 +42,7 @@ export default function Pricing() {
       />
       <SmoothPageScroll />
       <Header />
-
+      <main>
       {/* Main Orchestrator of the redesigned Pricing sections */}
       <div>
         <SimplePricing />
@@ -56,6 +56,7 @@ export default function Pricing() {
 
       {/* Final Action Invitation Ribbon */}
       <CTA />
+      </main>
 
       {/* Footer */}
       <Footer />

@@ -17,12 +17,13 @@ export default function FirstPost({ page }: { page: any }) {
       <div className="flex pb-2 sm:pb-12 px-2 mx-auto max-w-7xl">
         <Link href={`/blog/${slug}`} prefetch={false} className="flex flex-col sm:flex-row">
           <Image
-            width={500}
-            height={1000}
+            width={1344}
+            height={768}
             className="sm:rounded-xl aspect-video w-full sm:w-1/2 object-cover max-h-62.5"
             src={banner_url.href}
             alt={title}
-            unoptimized
+            sizes="(max-width: 640px) 100vw, 50vw"
+            priority
           />
           <div className="flex flex-col justify-between py-4 sm:px-4 sm:pt-0 border-b sm:border-b-0 w-full sm:w-1/2">
             <div>

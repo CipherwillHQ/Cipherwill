@@ -10,6 +10,7 @@ import { gilroy, PlayfairDisplay } from "./font";
 import { FULL_HOSTNAME, IS_PRODUCTION } from "@/common/constant";
 import dynamic from "next/dynamic";
 import DynamicToaster from "@/components/common/DynamicToaster";
+import DeferredPageAnalytics from "@/components/common/DeferredPageAnalytics";
 
 // This works with dynamic imports to lower LCP
 const CSSImporter = dynamic(() => import("@/components/CSSImporter"));
@@ -73,19 +74,16 @@ export default function RootLayout({ children }) {
                 }), _T_));
               }(Object);`}
           </Script>
-          <Script
-            src="https://www.googletagmanager.com/gtag/js?id=G-RZFF8FN4JG"
-            defer
-          />
-          <Script id="google-analytics" defer>
+          <Script id="google-analytics">
             {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
           
-            gtag('config', 'G-RZFF8FN4JG');    
-            gtag('config', 'AW-10979832873');
+            gtag('config', 'G-RZFF8FN4JG');
+            gtag('config', 'AW-10979832873', { send_page_view: false });
             function GoogleConverted(){
+              gtag('config', 'AW-10979832873');
               gtag('event', 'cipherwill-signup');
               gtag('event', 'conversion', {'send_to': 'AW-10979832873/s7WkCKDP-8IZEKnoy_Mo'});
             }
@@ -138,6 +136,9 @@ export default function RootLayout({ children }) {
             </div>
           )}
         <DynamicToaster position="top-right" />
+        {process.env.NEXT_PUBLIC_BUILD_ENV === "production" && (
+          <DeferredPageAnalytics />
+        )}
         <AuthProvider>
           <ApolloContext>
             <UserSetupProvider>

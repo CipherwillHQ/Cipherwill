@@ -31,6 +31,7 @@ export default function HowItWorks() {
     <div className="w-full flex flex-col ">
       <SmoothPageScroll />
       <Header />
+      <main>
       <Hero />
       <Simple />
       <OpenSourceSection />
@@ -38,6 +39,7 @@ export default function HowItWorks() {
       <ImportantPoints />
       <FAQs />
       <CTA />
+      </main>
       <Footer />
     </div>
   );

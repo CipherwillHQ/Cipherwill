@@ -31,14 +31,14 @@ export default function DashboardPreview({ persona }: DashboardPreviewProps) {
               Cipherwill App Preview
             </span>
           </div>
-          <span className="font-gilroy font-semibold text-[9px] uppercase tracking-wider text-sage bg-sage/15 border border-sage/20 px-2 py-0.5 rounded-full flex items-center gap-1">
+          <span className="font-gilroy font-semibold text-[9px] uppercase tracking-wider text-sageDeep bg-sage/15 border border-sage/20 px-2 py-0.5 rounded-full flex items-center gap-1">
             <TbShield className="w-3 h-3" /> Zero-Custody Active
           </span>
         </div>
 
         {/* Persona Quote Block */}
         <div className="border-l-4 border-clay pl-4">
-          <p className="font-gilroy font-medium text-xs sm:text-sm text-forest/60 italic leading-relaxed">
+          <p className="font-gilroy font-medium text-xs sm:text-sm text-forest/80 italic leading-relaxed">
             "{persona.quote}"
           </p>
           <p className="font-gilroy font-bold text-xs text-forest uppercase tracking-wider mt-2">
@@ -50,7 +50,7 @@ export default function DashboardPreview({ persona }: DashboardPreviewProps) {
         <div className="p-4 rounded-xl bg-clay/10 border border-clay/15 text-forest/80">
           <div className="flex items-center gap-2 mb-1">
             <TbAward className="w-4 h-4 text-clay" />
-            <span className="font-gilroy font-bold text-xs uppercase tracking-wide text-clay">
+            <span className="font-gilroy font-bold text-xs uppercase tracking-wide text-clayDeep">
               Recommended Setup Guide
             </span>
           </div>
@@ -61,7 +61,7 @@ export default function DashboardPreview({ persona }: DashboardPreviewProps) {
 
         {/* Personalized Checklist */}
         <div className="space-y-2.5">
-          <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-forest/30 block mb-1">
+          <span className="font-gilroy font-bold text-[9px] uppercase tracking-widest text-forest/80 block mb-1">
             Digital Estate Checklist
           </span>
           {persona.checklist.map((item, idx) => (
