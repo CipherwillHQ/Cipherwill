@@ -12,11 +12,14 @@ import {
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   createUserWithEmailAndPassword,
   sendEmailVerification,
   getIdToken,
   type UserCredential,
 } from "firebase/auth";
+import toast from "react-hot-toast";
 import {
   capturePostHog,
   resetPostHog,
@@ -25,6 +28,7 @@ import trackSignupConversion from "@/common/analytics/trackSignupConversion";
 import { authApp } from "./firebase";
 import { handle_firebase_error } from "./errors";
 import requestPasswordReset from "@/common/auth/requestPasswordReset";
+import { clearGoogleRedirectPending, hasGoogleRedirectPending, markGoogleRedirectPending } from "@/common/auth/verificationStorage";
 import { requestMobileAuth } from "@/common/auth/mobileAuthBridge";
 
 type LoginConversionFn = (method: string) => Promise<void>;
@@ -107,9 +111,9 @@ export function createAuthActions({
       if (!authApp) return;
       setIsGoogleLoading(true);
       trackAuthSubmit("google", "login");
+      const provider = new GoogleAuthProvider();
+      provider.addScope("email");
       try {
-        const provider = new GoogleAuthProvider();
-        provider.addScope("email");
         return await signInWithPopup(authApp, provider).then(
           async function onSuccess(credential) {
             await signupConversion?.(credential);
@@ -118,9 +122,39 @@ export function createAuthActions({
           }
         );
       } catch (error) {
+        if ((error as { code?: string })?.code === "auth/popup-blocked") {
+          trackAuthError("google", "login", error);
+          setIsGoogleLoading(false);
+          markGoogleRedirectPending();
+          try {
+            return await signInWithRedirect(authApp, provider);
+          } catch (redirectError) {
+            clearGoogleRedirectPending();
+            trackAuthError("google", "login", redirectError);
+            toast.error("Google sign-in failed. Please try again.", { duration: 8000 });
+            return { error: "Google sign-in failed. Please try again." };
+          }
+        }
         trackAuthError("google", "login", error);
         setIsGoogleLoading(false);
         return handle_firebase_error(error);
+      }
+    },
+    getGoogleRedirectResult: async () => {
+      try {
+        const credential = await getRedirectResult(authApp);
+        if (credential) {
+          clearGoogleRedirectPending();
+          await signupConversion?.(credential);
+          loginConversion("google");
+        } else if (hasGoogleRedirectPending()) {
+          clearGoogleRedirectPending();
+          toast.error("Google sign-in failed. Please try again.", { duration: 8000 });
+        }
+      } catch (error) {
+        clearGoogleRedirectPending();
+        trackAuthError("google", "login", error);
+        toast.error("Google sign-in failed. Please try again.", { duration: 8000 });
       }
     },
     loginwithCustomToken: async (token) => {

@@ -4,19 +4,41 @@ const EmailLogin = dynamic(() => import("./EmailLogin"));
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "../../contexts/AuthContext";
 import { useEffect, useState } from "react";
+import EmailVerificationForm from "./EmailVerificationForm";
+import { hasSignupVerificationMarker, markSignupVerification } from "../../common/auth/verificationStorage";
 
 export default function LoginSection() {
   const searchParams = useSearchParams();
   const { user, googleLogin, isGoogleLoading, isLoading, authStatusError } = useAuth();
+  const [sawSignupPendingUid, setSawSignupPendingUid] = useState<string | null>(null);
+  const [prevUid, setPrevUid] = useState<string | null>(null);
+  const currentUid = user?.uid ?? null;
+  const hasSignupMarker = currentUid !== null && hasSignupVerificationMarker(currentUid);
+  if (currentUid !== prevUid) {
+    setPrevUid(currentUid);
+    if (!user?.signupPending && sawSignupPendingUid !== null && sawSignupPendingUid !== currentUid) {
+      setSawSignupPendingUid(null);
+    }
+  }
+  if (user?.signupPending && currentUid && sawSignupPendingUid !== currentUid) {
+    setSawSignupPendingUid(currentUid);
+    markSignupVerification(currentUid);
+  }
+  const showVerification = !!user && (!!user.signupPending || sawSignupPendingUid === currentUid || hasSignupMarker);
 
   useEffect(() => {
-    if (!isLoading && user && user.uid) {
+    if (!isLoading && user && user.uid && !showVerification) {
       window.location.href =
-        window.location.origin + (user.signupPending
-          ? "/auth/verify-email?redirect=" + encodeURIComponent(searchParams?.get("redirect") || "/app")
-          : (searchParams?.get("redirect") || "/"));
+        window.location.origin + (searchParams?.get("redirect") || "/");
     }
-  }, [user, searchParams, isLoading]);
+  }, [user, searchParams, isLoading, showVerification]);
+  if (showVerification) {
+    return (
+      <div className="max-w-md w-full mx-auto text-forest">
+        <EmailVerificationForm key={user.uid} />
+      </div>
+    );
+  }
   return (
     <div className="max-w-md w-full mx-auto">
       {authStatusError && <p>Unable to check your account. Please reload and try again.</p>}

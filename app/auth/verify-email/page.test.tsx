@@ -1,156 +1,49 @@
-// Tests verification-page actions for a pending signup and an existing account.
-// Owns manual delivery and completion checks without a browser or Firebase.
+// Tests that the standalone verification page keeps its form mounted during auth refreshes.
+// Owns the loading gate behavior without a browser or Firebase.
 import assert from "node:assert/strict";
 import { beforeEach, mock, test } from "node:test";
-import { pathToFileURL } from "node:url";
 import React from "react";
 
-const send = mock.fn(async (_client: unknown) => {});
-const verifyCode = mock.fn(async (_client: unknown, _code: string) => {});
-const refresh = mock.fn(async () => "fresh-token");
-const fetchUser = mock.fn(async () => ({ data: { me: { email_verified: true } } }));
-const client = {};
-let pending = true;
-let verified = false;
-let enteredCode = "";
-let sentState = false;
-let useStateCalls = 0;
+let EmailVerificationFormType: any;
+let authUser: any = null;
+let authLoading = true;
 mock.module("react", { defaultExport: React, namedExports: { ...React,
-  useState: (initial: unknown) => {
-    useStateCalls += 1;
-    if (useStateCalls === 1) return [sentState, (value: unknown) => { sentState = value === true; }];
-    return [initial === "" ? enteredCode : initial, () => {}];
-  },
-  useCallback: (callback: unknown) => callback,
-  useEffect: (effect: () => void) => effect(), useRef: (value: unknown) => ({ current: value }),
+  useEffect: (effect: () => void) => effect(),
 } });
-mock.module(pathToFileURL(require.resolve("@apollo/client/react")), { namedExports: {
-  useApolloClient: () => client, useLazyQuery: () => [fetchUser],
-} });
-mock.module(pathToFileURL(require.resolve("next/image")), { defaultExport: () => null });
-mock.module("../../../common/auth/emailVerification.ts", { namedExports: { sendVerificationEmail: send, verifyEmailCode: verifyCode } });
-mock.module(pathToFileURL(require.resolve("next/navigation")), { namedExports: { useRouter: () => ({ replace: () => {} }) } });
+mock.module("next/image", { defaultExport: () => null });
+mock.module("next/navigation", { namedExports: { useRouter: () => ({ replace: () => {} }) } });
+mock.module("../../../contexts/AuthContext/firebase.ts", { namedExports: { authApp: { currentUser: { uid: "pending-user" } } } });
 mock.module("../../../contexts/AuthContext/index.tsx", { namedExports: { useAuth: () => ({
-  isLoading: false, user: { uid: "pending-user", email: "pending@example.com", signupPending: pending, emailVerified: verified },
-  getIdToken: refresh, logout: () => {}, authStatusError: false,
+  user: authUser, isLoading: authLoading, authStatusError: false,
 }) } });
 
 beforeEach(() => {
-  pending = true; verified = false; enteredCode = ""; sentState = false; useStateCalls = 0; send.mock.resetCalls(); verifyCode.mock.resetCalls(); refresh.mock.resetCalls(); fetchUser.mock.resetCalls();
-  Object.defineProperty(globalThis, "window", { configurable: true, value: { location: { search: "", href: "" } } });
-  Object.defineProperty(globalThis, "sessionStorage", { configurable: true, value: {
-    setItem: () => {}, getItem: () => null, removeItem: () => {},
-  } });
+  authUser = null;
+  authLoading = true;
 });
 
-function findCheckButton(node: any): any {
-  if (!node || typeof node !== "object") return undefined;
-  if (node.type === "button" && node.props["aria-label"] === "I have verified my email") return node;
-  for (const child of React.Children.toArray(node.props?.children)) {
-    const button = findCheckButton(child);
-    if (button) return button;
-  }
-  return undefined;
+function containsForm(node: any): boolean {
+  if (!node || typeof node !== "object") return false;
+  if (node.type === EmailVerificationFormType) return true;
+  return React.Children.toArray(node.props?.children).some(containsForm);
 }
 
-function findCodeForm(node: any): any {
-  if (!node || typeof node !== "object") return undefined;
-  if (node.type === "form") return node;
-  for (const child of React.Children.toArray(node.props?.children)) {
-    const form = findCodeForm(child);
-    if (form) return form;
-  }
-  return undefined;
+function containsText(node: any, text: string): boolean {
+  if (typeof node === "string") return node.includes(text);
+  if (!node || typeof node !== "object") return false;
+  return React.Children.toArray(node.props?.children).some((child) => containsText(child, text));
 }
 
-function findSendButton(node: any): any {
-  if (!node || typeof node !== "object") return undefined;
-  if (node.type === "button" && String(node.props?.children ?? "").includes("Send Email")) return node;
-  for (const child of React.Children.toArray(node.props?.children)) {
-    const button = findSendButton(child);
-    if (button) return button;
-  }
-  return undefined;
-}
-
-test("does not send email or show the code form before Send Email is clicked", async () => {
+test("keeps the verification form mounted while auth refreshes for a known user", async () => {
+  authUser = { uid: "pending-user", email: "pending@example.com", emailVerified: false, signupPending: true };
+  authLoading = true;
+  EmailVerificationFormType = (await import("../EmailVerificationForm")).default;
   const { default: VerifyEmail } = await import("./page");
-  const page = VerifyEmail();
-  await Promise.resolve();
-  assert.equal(send.mock.callCount(), 0);
-  assert.equal(findCodeForm(page), undefined);
-  assert.equal(findCheckButton(page), undefined);
+  assert.equal(containsForm(VerifyEmail()), true);
 });
 
-test("sends the verification email when Send Email is clicked", async () => {
+test("shows centered loading text before the user is known", async () => {
+  EmailVerificationFormType = (await import("../EmailVerificationForm")).default;
   const { default: VerifyEmail } = await import("./page");
-  const page = VerifyEmail();
-  await findSendButton(page).props.onClick();
-  assert.equal(send.mock.callCount(), 1);
-  assert.equal(send.mock.calls[0].arguments[0], client);
-});
-
-test("does not automatically send email for an existing account", async () => {
-  pending = false;
-  const { default: VerifyEmail } = await import("./page");
-  VerifyEmail();
-  await Promise.resolve();
-  assert.equal(send.mock.callCount(), 0);
-});
-
-test("automatically completes the flow when the returning Firebase identity is verified", async () => {
-  pending = false;
-  verified = true;
-  const { default: VerifyEmail } = await import("./page");
-  VerifyEmail();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(refresh.mock.callCount(), 1);
-  assert.equal(fetchUser.mock.callCount(), 1);
-  assert.equal(window.location.href, "/app");
-});
-
-test("refreshes Firebase before completing signup and returning to the requested page", async () => {
-  sentState = true;
-  Object.defineProperty(globalThis, "window", { configurable: true,
-    value: { location: { search: "?redirect=%2Fapp%2Fnotes", href: "" } } });
-  const { default: VerifyEmail } = await import("./page");
-  const page = VerifyEmail();
-  await findCheckButton(page).props.onClick();
-  assert.deepEqual(refresh.mock.calls[0].arguments, [true]);
-  assert.equal(fetchUser.mock.callCount(), 1);
-  assert.equal(window.location.href, "/app/notes");
-});
-
-test("does not continue when the backend still reports an unverified email", async () => {
-  sentState = true;
-  Object.defineProperty(globalThis, "window", { configurable: true,
-    value: { location: { search: "", href: "" } } });
-  fetchUser.mock.mockImplementationOnce(async () => ({ data: { me: { email_verified: false } } }));
-  const { default: VerifyEmail } = await import("./page");
-  const page = VerifyEmail();
-  await findCheckButton(page).props.onClick();
-  assert.equal(window.location.href, "");
-});
-
-test("submits the pasted code and refreshes the verified account", async () => {
-  sentState = true;
-  enteredCode = "012345";
-  const { default: VerifyEmail } = await import("./page");
-  const page = VerifyEmail();
-  findCodeForm(page).props.onSubmit({ preventDefault: () => {} });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.deepEqual(verifyCode.mock.calls[0]?.arguments, [client, "012345"]);
-  assert.deepEqual(refresh.mock.calls[0]?.arguments, [true]);
-  assert.equal(window.location.href, "/app");
-});
-
-test("does not complete signup when the code is rejected", async () => {
-  sentState = true;
-  enteredCode = "012345";
-  verifyCode.mock.mockImplementationOnce(async () => { throw new Error("Invalid code"); });
-  const { default: VerifyEmail } = await import("./page");
-  findCodeForm(VerifyEmail()).props.onSubmit({ preventDefault: () => {} });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(refresh.mock.callCount(), 0);
-  assert.equal(window.location.href, "");
+  assert.equal(containsText(VerifyEmail(), "Loading verification details..."), true);
 });

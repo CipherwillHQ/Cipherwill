@@ -2,7 +2,7 @@
 
 //TODO: remove encoding package and track issue - https://github.com/supabase/supabase-js/issues/612
 
-import React, { ReactNode, createContext, useContext, useMemo } from "react";
+import React, { ReactNode, createContext, useContext, useEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { privateRoutes } from "./firebase";
 import { useAuthState } from "./useAuthState";
@@ -24,6 +24,10 @@ export function AuthProvider({ children }: Props) {
   const { user, isLoading, isGoogleLoading, setIsGoogleLoading, authStatusError } =
     useAuthState();
   const actions = useAuthActions({ setIsGoogleLoading });
+
+  useEffect(() => {
+    void actions.getGoogleRedirectResult();
+  }, [actions]);
 
   const value = useMemo(
     () => ({

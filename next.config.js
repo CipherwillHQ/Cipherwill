@@ -55,7 +55,7 @@ const nextConfig = {
         headers: siteCacheHeaders,
       },
       {
-        source: "/:path((?!app(?:/|$)|executor(?:/|$)|_next(?:/|$)|upgrade(?:/|$)|feed\\.xml(?:/|$)|i/live-status(?:/|$)).+)",
+        source: "/:path((?!app(?:/|$)|executor(?:/|$)|_next(?:/|$)|__(?:/|$)|upgrade(?:/|$)|feed\\.xml(?:/|$)|i/live-status(?:/|$)).+)",
         headers: siteCacheHeaders,
       },
       {
@@ -81,7 +81,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/:path*",
+        source: "/:path((?!__(?:/|$)).*)",
         headers: [
           {
             key: "X-Frame-Options",
@@ -136,6 +136,12 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      // Firebase auth helper (popup/redirect handler + iframe) served from the
+      // app origin so its storage stays first-party in storage-restricted browsers.
+      {
+        source: "/__/auth/:path*",
+        destination: "https://auth.cipherwill.com/__/auth/:path*",
+      },
       // Using custom endpoint for PostHog
       // do not need this
 

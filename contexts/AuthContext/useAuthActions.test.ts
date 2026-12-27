@@ -18,6 +18,10 @@ const createAccount = mock.fn(async () => credential);
 const handleError = mock.fn((error: unknown) => ({ error }));
 const firebasePasswordReset = mock.fn();
 const signOut = mock.fn();
+const toastError = mock.fn();
+const sessionStorageValues = new Map<string, string>();
+const redirectSignIn = mock.fn(async () => {});
+const redirectResult = mock.fn(async (): Promise<UserCredential | null> => null);
 const refreshCalls: string[] = [];
 const providerUser = { reload: async () => { refreshCalls.push("reload"); } };
 const providerGetIdToken = mock.fn(async () => { refreshCalls.push("token"); return "fresh-token"; });
@@ -25,7 +29,15 @@ const conversionError = new Error("Analytics unavailable");
 Object.defineProperty(globalThis, "window", {
   configurable: true, value: { GoogleConverted: googleConversion },
 });
+Object.defineProperty(globalThis, "sessionStorage", {
+  configurable: true, value: {
+    getItem: (key: string) => sessionStorageValues.get(key) ?? null,
+    setItem: (key: string, value: string) => { sessionStorageValues.set(key, value); },
+    removeItem: (key: string) => { sessionStorageValues.delete(key); },
+  },
+});
 
+mock.module(pathToFileURL(require.resolve("react-hot-toast")), { defaultExport: { error: toastError, success: mock.fn() } });
 mock.module("react", { namedExports: {
   useCallback: (callback: unknown) => callback,
   useMemo: (factory: () => unknown) => factory(),
@@ -41,6 +53,8 @@ mock.module(pathToFileURL(require.resolve("firebase/auth")), { namedExports: {
     if (authFailure) throw authFailure;
     return credential;
   },
+  signInWithRedirect: redirectSignIn,
+  getRedirectResult: redirectResult,
   signInWithCustomToken: async () => credential,
   getAdditionalUserInfo: () => ({ isNewUser }),
   sendEmailVerification: mock.fn(),
@@ -65,6 +79,10 @@ beforeEach(() => {
   createAccount.mock.resetCalls();
   handleError.mock.resetCalls();
   signOut.mock.resetCalls();
+  toastError.mock.resetCalls();
+  sessionStorageValues.clear();
+  redirectSignIn.mock.resetCalls();
+  redirectResult.mock.resetCalls();
   refreshCalls.length = 0;
   providerGetIdToken.mock.resetCalls();
 });
@@ -138,6 +156,56 @@ test("a closed Google popup records auth_error without a signup", async () => {
   await useAuthActions({ setIsGoogleLoading }).googleLogin();
   assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "auth_error"]);
   assert.deepEqual(capture.mock.calls[1].arguments[1], { method: "google", action: "login", error_code: "auth/popup-closed-by-user" });
+});
+
+test("a blocked Google popup falls back to redirect sign-in", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  authFailure = { code: "auth/popup-blocked" };
+  await useAuthActions({ setIsGoogleLoading }).googleLogin();
+  assert.equal(redirectSignIn.mock.callCount(), 1);
+  assert.equal(handleError.mock.callCount(), 0);
+  assert.ok(sessionStorageValues.has("google-redirect-pending"));
+});
+
+test("returning from a Google redirect without a credential surfaces an error", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  sessionStorageValues.set("google-redirect-pending", String(Date.now()));
+  await useAuthActions({ setIsGoogleLoading }).getGoogleRedirectResult();
+  assert.equal(toastError.mock.callCount(), 1);
+  assert.equal(sessionStorageValues.has("google-redirect-pending"), false);
+});
+
+test("a normal page load without a pending Google redirect stays silent", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  await useAuthActions({ setIsGoogleLoading }).getGoogleRedirectResult();
+  assert.equal(toastError.mock.callCount(), 0);
+});
+
+test("a failed Google redirect after a blocked popup surfaces an error instead of rejecting", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  authFailure = { code: "auth/popup-blocked" };
+  redirectSignIn.mock.mockImplementationOnce(async () => { throw { code: "auth/operation-not-allowed" }; });
+  assert.deepEqual(await useAuthActions({ setIsGoogleLoading }).googleLogin(), { error: "Google sign-in failed. Please try again." });
+  assert.equal(toastError.mock.callCount(), 1);
+});
+
+test("a failed Google redirect result is tracked without throwing", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  redirectResult.mock.mockImplementationOnce(async () => { throw { code: "auth/credential-already-in-use" }; });
+  await useAuthActions({ setIsGoogleLoading }).getGoogleRedirectResult();
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_error"]);
+  assert.deepEqual(capture.mock.calls[0].arguments[1], { method: "google", action: "login", error_code: "auth/credential-already-in-use" });
+  assert.equal(toastError.mock.callCount(), 1);
+});
+
+test("a completed Google redirect records signup and login conversions", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  sessionStorageValues.set("google-redirect-pending", String(Date.now()));
+  redirectResult.mock.mockImplementationOnce(async () => credential);
+  await useAuthActions({ setIsGoogleLoading }).getGoogleRedirectResult();
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["signup", "login"]);
+  assert.equal(sessionStorageValues.has("google-redirect-pending"), false);
+  assert.equal(toastError.mock.callCount(), 0);
 });
 
 test("an email already in use records auth_error on signup", async () => {

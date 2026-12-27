@@ -28,11 +28,14 @@ test("signup, verify email, skip onboarding, logout, login, and logout from prof
   await emailInput.fill(email);
   await passwordInput.fill(password);
   await page.getByRole("button", { name: "Sign Up" }).click();
-  await page.waitForURL(/\/auth\/verify-email/, { timeout: 45_000 });
+  await expect(page).toHaveURL(/\/auth(\?.*)?$/);
+  await expect(page.getByRole("heading", { name: "Verify your email." })).toBeVisible({ timeout: 45_000 });
 
+  await page.getByRole("button", { name: "Send Email" }).click();
+  await expect(page.getByRole("button", { name: "I have verified my email" })).toBeVisible({ timeout: 20_000 });
   await verifyEmulatorEmail(email, password);
   await page.reload();
-  await page.waitForURL((url) => !url.pathname.startsWith("/auth"), { timeout: 45_000 });
+  await page.waitForURL((url) => url.pathname.startsWith("/app"), { timeout: 45_000 });
 
   await expect(page.getByRole("button", { name: "Skip this step" })).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Skip this step" }).click();

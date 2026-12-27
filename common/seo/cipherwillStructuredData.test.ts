@@ -30,9 +30,11 @@ test("includes recommended Organization logo, description, and contactPoint", ()
 test("sets Person jobTitle from review role and keeps url and sameAs unset", () => {
   const app = structuredData["@graph"].find((node) => node["@type"] === "WebApplication");
   assert.ok(app, "WebApplication node should exist");
-  assert.equal(app.review.length, USER_REVIEWS.length);
+  const reviews = app.review;
+  assert.ok(reviews, "WebApplication review should exist");
+  assert.equal(reviews.length, USER_REVIEWS.length);
 
-  app.review.forEach((review, index) => {
+  reviews.forEach((review, index) => {
     const author = review.author as Record<string, unknown>;
     assert.equal(author["@type"], "Person");
     assert.equal(author.name, USER_REVIEWS[index].author);

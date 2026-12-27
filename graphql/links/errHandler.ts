@@ -18,7 +18,7 @@ const ErrorsToHide = [
 
 const errHandler = new ErrorLink(({ error, operation, forward }) => {
   if (CombinedGraphQLErrors.is(error)) {
-    if (typeof window !== "undefined" && window.location.pathname !== "/auth/verify-email"
+    if (typeof window !== "undefined" && window.location.pathname !== "/auth" && window.location.pathname !== "/auth/verify-email"
       && error.errors.some(item => item.extensions?.code === "EMAIL_NOT_VERIFIED")) {
       window.location.replace("/auth/verify-email?redirect=" + encodeURIComponent(window.location.pathname));
     }

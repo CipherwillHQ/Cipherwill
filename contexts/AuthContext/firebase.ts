@@ -6,7 +6,10 @@ import { connectAuthEmulator, getAuth } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_KEY,
-  authDomain: "auth.cipherwill.com",
+  // Same-origin auth domain so redirect sign-in storage stays first-party in
+  // browsers that block third-party storage; /__/auth/* is proxied to the
+  // Firebase handler in next.config.js (Firebase redirect best practices).
+  authDomain: typeof window !== "undefined" ? window.location.hostname : "www.cipherwill.com",
   projectId: "project-cipherwill",
   storageBucket: "project-cipherwill.appspot.com",
   messagingSenderId: "200526322095",
