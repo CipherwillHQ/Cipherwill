@@ -36,6 +36,19 @@ type AuthActionsDependencies = {
   onLogout?: () => void;
 };
 
+function trackAuthSubmit(method: string, action: "signup" | "login") {
+  try {
+    capturePostHog("auth_submit", { method, action });
+  } catch { /* Analytics failures must not block authentication. */ }
+}
+
+function trackAuthError(method: string, action: "signup" | "login", error: unknown) {
+  const errorCode = (error as { code?: string } | null)?.code ?? "unknown";
+  try {
+    capturePostHog("auth_error", { method, action, error_code: errorCode });
+  } catch { /* Analytics failures must not block authentication. */ }
+}
+
 export function createAuthActions({
   setIsGoogleLoading,
   loginConversion,
@@ -45,15 +58,18 @@ export function createAuthActions({
   return {
     login: () => {},
     createUserWithEmailAndPassword: async (email: string, password: string) => {
+      trackAuthSubmit("email", "signup");
       try {
         const credential = await createUserWithEmailAndPassword(authApp, email, password);
         await signupConversion?.(credential);
         return credential;
       } catch (error) {
+        trackAuthError("email", "signup", error);
         return handle_firebase_error(error);
       }
     },
     signInWithEmailAndPassword: async (email: string, password: string) => {
+      trackAuthSubmit("email", "login");
       try {
         return await signInWithEmailAndPassword(authApp, email, password).then(
           async function onSuccess(credential) {
@@ -63,14 +79,17 @@ export function createAuthActions({
         );
       } catch (error) {
         if (error.code === "auth/user-not-found") {
+          trackAuthSubmit("email", "signup");
           try {
             const credential = await createUserWithEmailAndPassword(authApp, email, password);
             await signupConversion?.(credential);
             return credential;
           } catch (innerError) {
+            trackAuthError("email", "signup", innerError);
             return handle_firebase_error(innerError);
           }
         } else {
+          trackAuthError("email", "login", error);
           return handle_firebase_error(error);
         }
       }
@@ -87,6 +106,7 @@ export function createAuthActions({
     googleLogin: async () => {
       if (!authApp) return;
       setIsGoogleLoading(true);
+      trackAuthSubmit("google", "login");
       try {
         const provider = new GoogleAuthProvider();
         provider.addScope("email");
@@ -98,12 +118,14 @@ export function createAuthActions({
           }
         );
       } catch (error) {
+        trackAuthError("google", "login", error);
         setIsGoogleLoading(false);
         return handle_firebase_error(error);
       }
     },
     loginwithCustomToken: async (token) => {
       if (!authApp) return;
+      trackAuthSubmit("custom token", "login");
       try {
         return await signInWithCustomToken(authApp, token).then(
           async function onSuccess(credential) {
@@ -112,6 +134,7 @@ export function createAuthActions({
           }
         );
       } catch (error) {
+        trackAuthError("custom token", "login", error);
         return handle_firebase_error(error);
       }
     },

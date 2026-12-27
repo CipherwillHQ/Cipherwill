@@ -37,7 +37,10 @@ mock.module(pathToFileURL(require.resolve("firebase/auth")), { namedExports: {
     if (authFailure) throw authFailure;
     return credential;
   },
-  signInWithPopup: async () => credential,
+  signInWithPopup: async () => {
+    if (authFailure) throw authFailure;
+    return credential;
+  },
   signInWithCustomToken: async () => credential,
   getAdditionalUserInfo: () => ({ isNewUser }),
   sendEmailVerification: mock.fn(),
@@ -70,7 +73,7 @@ test("a new email registration records one signup and retains its credential", a
   const { useAuthActions } = await import("./useAuthActions");
   const actions = useAuthActions({ setIsGoogleLoading });
   assert.equal(await actions.createUserWithEmailAndPassword("test@example.com", "password"), credential);
-  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["signup"]);
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "signup"]);
   assert.equal(googleConversion.mock.callCount(), 1);
 });
 
@@ -97,7 +100,7 @@ test("an existing email login does not record signup", async () => {
   const { useAuthActions } = await import("./useAuthActions");
   isNewUser = false;
   await useAuthActions({ setIsGoogleLoading }).signInWithEmailAndPassword("test@example.com", "password");
-  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["login"]);
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "login"]);
   assert.equal(googleConversion.mock.callCount(), 0);
 });
 
@@ -106,7 +109,7 @@ test("the user-not-found fallback records its newly created account", async () =
   authFailure = { code: "auth/user-not-found" };
   assert.equal(await useAuthActions({ setIsGoogleLoading }).signInWithEmailAndPassword("test@example.com", "password"), credential);
   assert.equal(createAccount.mock.callCount(), 1);
-  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["signup"]);
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "auth_submit", "signup"]);
 });
 
 test("a failed login does not record signup or create an account", async () => {
@@ -114,7 +117,8 @@ test("a failed login does not record signup or create an account", async () => {
   authFailure = { code: "auth/wrong-password" };
   await useAuthActions({ setIsGoogleLoading }).signInWithEmailAndPassword("test@example.com", "password");
   assert.equal(createAccount.mock.callCount(), 0);
-  assert.equal(capture.mock.callCount(), 0);
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "auth_error"]);
+  assert.deepEqual(capture.mock.calls[1].arguments[1], { method: "email", action: "login", error_code: "auth/wrong-password" });
   assert.equal(handleError.mock.callCount(), 1);
 });
 
@@ -128,12 +132,28 @@ test("custom-token login counts only an actual new user", async () => {
   assert.equal(googleConversion.mock.callCount(), 1);
 });
 
+test("a closed Google popup records auth_error without a signup", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  authFailure = { code: "auth/popup-closed-by-user" };
+  await useAuthActions({ setIsGoogleLoading }).googleLogin();
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "auth_error"]);
+  assert.deepEqual(capture.mock.calls[1].arguments[1], { method: "google", action: "login", error_code: "auth/popup-closed-by-user" });
+});
+
+test("an email already in use records auth_error on signup", async () => {
+  const { useAuthActions } = await import("./useAuthActions");
+  createAccount.mock.mockImplementationOnce(async () => { throw { code: "auth/email-already-in-use" }; });
+  await useAuthActions({ setIsGoogleLoading }).createUserWithEmailAndPassword("test@example.com", "password");
+  assert.deepEqual(capture.mock.calls.map(call => call.arguments[0]), ["auth_submit", "auth_error"]);
+  assert.deepEqual(capture.mock.calls[1].arguments[1], { method: "email", action: "signup", error_code: "auth/email-already-in-use" });
+});
+
 test("Google conversion errors do not invalidate a successful signup", async () => {
   const { useAuthActions } = await import("./useAuthActions");
   googleConversion.mock.mockImplementationOnce(() => { throw conversionError; });
   assert.equal(await useAuthActions({ setIsGoogleLoading }).createUserWithEmailAndPassword("test@example.com", "password"), credential);
   assert.equal(handleError.mock.callCount(), 0);
-  assert.equal(capture.mock.callCount(), 1);
+  assert.equal(capture.mock.callCount(), 2);
 });
 
 test("an asynchronous Google conversion failure does not invalidate signup", async () => {
@@ -141,7 +161,7 @@ test("an asynchronous Google conversion failure does not invalidate signup", asy
   googleConversion.mock.mockImplementationOnce(async () => { throw conversionError; });
   assert.equal(await useAuthActions({ setIsGoogleLoading }).createUserWithEmailAndPassword("test@example.com", "password"), credential);
   assert.equal(handleError.mock.callCount(), 0);
-  assert.equal(capture.mock.callCount(), 1);
+  assert.equal(capture.mock.callCount(), 2);
 });
 
 test("a PostHog failure does not invalidate signup or block Google conversion", async () => {
