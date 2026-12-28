@@ -2,7 +2,6 @@
 
 > Applies to: `/app/*` and `/executor/*` routes only.
 > This file is a derivation of Design.md - it does not repeat global tokens, motion, typography families, spacing, or accessibility rules. Read Design.md first.
-
 ---
 
 ## 1. Philosophy
