@@ -1,3 +1,6 @@
+// Renders saved beneficiary links and their resolved people.
+// Owns the distinction between an empty list and unavailable contacts.
+// Does not modify beneficiary identities or access.
 "use client";
 
 import { useQuery } from "@apollo/client/react";
@@ -69,20 +72,31 @@ function BeneficiaryListById({
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error.message} </div>;
 
-  if (!data || data.getPersonByIds.length === 0)
+  if (beneficiaries.length === 0)
     return (
       <div className="text-gray-400" data-cy="no-beneficiaries">
         No Beneficiaries
       </div>
     );
 
-  if (beneficiary_key_count === null) {
-    return <div>Beneficiary data count is null</div>;
-  }
+  if (!data) return <div role="alert">Beneficiary contact details could not be loaded.</div>;
+
+  const people = data.getPersonByIds;
+  const personIds = new Set(people.map((person) => person.id));
+  const missingCount = beneficiaries.filter((beneficiary) => !personIds.has(beneficiary.person_id)).length;
 
   return (
     <div data-cy="beneficiary-list">
-      {data.getPersonByIds.map((person) => {
+      {missingCount > 0 && (
+        <p role="alert" className="my-2">
+          Contact details are unavailable for {missingCount} {missingCount === 1 ? "beneficiary" : "beneficiaries"}.
+          {" "}They cannot receive will notifications until their contact details are restored.
+        </p>
+      )}
+      {people.length > 0 && beneficiary_key_count === null && (
+        <div>Beneficiary data count is null</div>
+      )}
+      {beneficiary_key_count && people.map((person) => {
         const beneficiary = beneficiaries.find(
           (x) => x.person_id === person.id
         );
